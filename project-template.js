@@ -68,7 +68,81 @@
     return node;
   };
 
+  const koTerms = {
+    "STATUS": "상태",
+    "YEAR": "연도",
+    "LOCATION": "위치",
+    "PROGRAM": "용도",
+    "NUMBER OF FLOORS": "규모",
+    "PROJECT TYPE": "프로젝트 유형",
+    "BUILDING AREA": "건축면적",
+    "TOTAL FLOOR AREA": "연면적",
+    "SITE AREA": "대지면적",
+    "FLOOR AREA": "바닥면적",
+    "GROSS FLOOR AREA": "연면적",
+    "CLIENT": "건축주",
+    "CONSTRUCTION": "시공",
+    "PHOTOGRAPHER": "사진",
+    "COWORK": "협업",
+    "DESIGN": "설계",
+    "AREA": "면적",
+    "STRUCTURE": "구조",
+    "BUILT": "준공",
+    "IN PROGRESS": "진행 중",
+    "PROPOSAL": "계획안",
+    "RELIGIOUS": "종교시설",
+    "OFFICE": "업무시설",
+    "COMMERCIAL": "상업시설",
+    "RESIDENTIAL": "주거시설",
+    "RENOVATION": "리노베이션",
+    "REMODELING": "리모델링",
+    "NEW CONSTRUCTION": "신축",
+    "SUWON, KOREA": "경기도 수원시",
+    "SEOUL, KOREA": "서울특별시",
+    "INTERIOR": "인테리어"
+};
+  const korean = (value, custom) => {
+    if (custom?.trim()) return custom;
+    const key = String(value ?? "").trim().replace(/\s+/g, " ").toUpperCase();
+    return koTerms[key] || (/^\d+F$/.test(key) ? "지상 " + key.slice(0,-1) + "층" : value);
+  };
+  const languages = { overview: false, description: false };
+  const renderers = { overview: [], description: [] };
+  function bindLanguage(node, group, draw) {
+    const paint = () => {
+      draw(languages[group]);
+      const ko = group === "overview" ? languages[group] : !languages[group];
+      node.lang = ko ? "ko" : "en";
+      node.title = ko ? "Switch to English" : "한국어로 보기";
+      node.setAttribute("aria-label", (group === "overview" ? "Project information · " : "프로젝트 설명 · ") + node.title);
+    };
+    renderers[group].push(paint);
+    paint();
+    node.tabIndex = 0;
+    node.setAttribute("role", "group");
+    node.setAttribute("aria-keyshortcuts", "Enter Space");
+    node.style.cursor = "pointer";
+    function toggle() {
+      languages[group] = !languages[group];
+      renderers[group].forEach(fn => fn());
+      if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+        node.animate?.([{ opacity: .65 }, { opacity: 1 }], { duration: 180 });
+    }
+    node.addEventListener("click", event => {
+      if (event.target.closest("a, button, input, img, video, select, textarea")) return;
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && node.contains(sel.anchorNode)) return;
+      toggle();
+    });
+    node.addEventListener("keydown", event => {
+      if (event.target === node && !event.repeat && ["Enter"," "].includes(event.key)) {
+        event.preventDefault();
+        toggle();
+      }
+    });
+  }
   const createOverview = (overview) => {
+    const updates = [];
     const wrapper = document.createElement("div");
     wrapper.className = "fixed-table";
     const table = document.createElement("table");
@@ -98,16 +172,23 @@
       cell.className = "field";
       const box = document.createElement("div");
       box.className = "field-box";
-      const value = createLines("div", field.value, "field-value");
-      if (field.areaM2 !== undefined && Number.isFinite(Number(field.areaM2))) {
+      updates.push(ko => {
+        const label = ko ? korean(field.label, field.labelKo) : field.label;
         const area = Number(field.areaM2);
-        value.dataset.areaM2 = String(area);
-        // The builder lets editors pick which unit shows first; a click still swaps ㎡ ↔ 평.
-        value.dataset.areaUnit = field.areaUnit === "py" ? "py" : "m2";
-        if (field.areaUnit === "py") value.textContent = `${Math.round(area / 3.305785)}py`;
-        value.addEventListener("click", toggleAreaUnits);
-      }
-      box.append(createLines("div", field.label, "field-label"), value);
+        const measured = field.areaM2 != null && field.areaM2 !== "" && Number.isFinite(area);
+        const content = measured
+          ? (ko ? (area * 0.3025).toFixed(2) + "평" : area.toFixed(2) + "㎡")
+          : (ko ? korean(field.value, field.valueKo) : field.value);
+        const value = createLines("div", content, "field-value");
+        if (measured) {
+          value.dataset.areaM2 = String(area);
+          value.dataset.areaUnit = ko ? "py" : "m2";
+          value.style.textDecoration = "underline dotted";
+          value.style.textUnderlineOffset = "3px";
+        }
+        box.replaceChildren(createLines("div", label, "field-label"), value);
+      });
+
       cell.append(box);
       row.append(cell);
     };
@@ -126,20 +207,9 @@
     }
 
     wrapper.append(table);
+    bindLanguage(wrapper, "overview", ko => updates.forEach(fn => fn(ko)));
     return wrapper;
   };
-
-  function toggleAreaUnits() {
-    const cells = Array.from(mount.querySelectorAll("[data-area-m2]"));
-    const showSquareMeters = cells.some((cell) => cell.dataset.areaUnit === "py");
-    cells.forEach((cell) => {
-      const area = Number(cell.dataset.areaM2);
-      cell.textContent = showSquareMeters
-        ? `${area.toFixed(2)}㎡`
-        : `${Math.round(area / 3.305785)}py`;
-      cell.dataset.areaUnit = showSquareMeters ? "m2" : "py";
-    });
-  }
 
   const createImageSection = (images) => {
     const section = document.createElement("div");
@@ -532,12 +602,22 @@
     const text = document.createElement("div");
     text.className = "text-content";
     // Parse inertly so relative image paths never load against the host page's URL.
-    const description = document.createElement("template");
-    description.innerHTML = project.descriptionHtml || "";
-    description.content.querySelectorAll("img[src]").forEach((image) => {
-      image.setAttribute("src", resolveAsset(image.getAttribute("src")));
-    });
-    text.append(description.content);
+    const draw = english => {
+      const description = document.createElement("template");
+      description.innerHTML = (english ? project.descriptionHtmlEn : project.descriptionHtml) || "";
+      description.content.querySelectorAll("img[src]").forEach(image => {
+        image.setAttribute("src", resolveAsset(image.getAttribute("src")));
+        image.style.cursor = "default";
+      });
+      text.replaceChildren(description.content);
+    };
+    if (project.descriptionHtmlEn?.trim() && project.descriptionHtml?.trim()) {
+      bindLanguage(text, "description", draw);
+    } else {
+      text.lang = project.descriptionHtml?.trim() ? "ko" : "en";
+      draw(text.lang === "en");
+    }
+
     const overview = createOverview(project.overview);
     if (includeToolbar) sideSection.append(createToolbar());
     sideSection.append(overview, text);
