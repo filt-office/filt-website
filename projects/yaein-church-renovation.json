@@ -7,49 +7,67 @@
     "fields": [
       {
         "label": "STATUS",
-        "value": "BUILT"
+        "value": "BUILT",
+        "labelKo": "상태",
+        "valueKo": "준공"
       },
       {
         "label": "YEAR",
-        "value": "2026"
+        "value": "2026",
+        "labelKo": "연도",
+        "valueKo": "2026"
       },
       {
         "label": "LOCATION",
-        "value": "SUWON, KOREA"
+        "value": "SUWON, KOREA",
+        "labelKo": "위치",
+        "valueKo": "경기도 수원시"
       },
       {
         "label": "PROGRAM",
-        "value": "RELIGIOUS"
+        "value": "RELIGIOUS",
+        "labelKo": "용도",
+        "valueKo": "종교시설"
       },
       {
         "label": "NUMBER OF FLOORS",
-        "value": "3F"
+        "value": "3F",
+        "labelKo": "규모",
+        "valueKo": "지상 3층"
       },
       {
         "label": "PROJECT TYPE",
-        "value": "RENOVATION"
+        "value": "RENOVATION",
+        "labelKo": "프로젝트 유형",
+        "valueKo": "리노베이션"
       },
       {
         "label": "BUILDING AREA",
         "value": "562.44㎡",
-        "areaM2": 562.44
+        "areaM2": 562.44,
+        "labelKo": "건축면적"
       },
       {
         "label": "TOTAL FLOOR AREA",
         "value": "1926.20㎡",
-        "areaM2": 1926.2
+        "areaM2": 1926.2,
+        "labelKo": "연면적"
       },
       {
         "label": "CLIENT",
-        "value": "YAEIN CHURCH"
+        "value": "YAEIN CHURCH",
+        "labelKo": "클라이언트",
+        "valueKo": "예인교회"
       },
       {
         "label": "PHOTOGRAPHER",
-        "value": "JANG MI"
+        "value": "JANG MI",
+        "labelKo": "사진",
+        "valueKo": "장미"
       }
     ]
   },
-  "descriptionHtml": "",
+  "descriptionHtml": "<br><br>\n예인교회 본당은 건립 이후 20년 동안 교인들의 애정과 기억이 쌓여온 공간이다. 이 프로젝트는 그 시간의 가치를 존중하면서, 교인들에게 필요한 시설을 보완하고 기존 건축물의 내부 공간이 지닌 윤곽을 다시 드러내는 데서 출발했다.<br>\n본당은 크게 세 영역으로 구성된다. 3층과 4층에는 주일예배의 중심이 되는 대예배당이, 2층에는 소모임을 위한 회합실과 소예배당이, 1층에는 일상적인 만남과 교류가 이루어지는 카페가 자리한다.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-church-renovation/PC/251208--2-2.jpg\" alt=\"&lt;기존 본당 1층 로비&gt;\">\n  <figcaption class=\"side-caption\">&lt;기존 본당 1층 로비&gt;</figcaption>\n</figure>\n20년의 세월에도 내부 시설은 깔끔하게 관리되고 있었다. 다만 시기마다 필요에 따라 들여놓은 기성 수납가구와 층고가 높은 공간을 데우기 위한 난방기구, 필기를 위해 제작한 다양한 형태의 가구들이 공간 곳곳에 다소 무질서하게 배치되어 있었다. 2층의 기존 회합실들은 사용 방식이 바뀌어 신발을 벗고 이용하게 되면서, 신발 수납공간과 출입 방식에 대한 고려가 필요했다. 또한 준공 당시 여러 사정으로 내부 마감재와 조화를 이루지 못했던 필수 설비들을 정돈하는 것도 중요한 과제였다.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-church-renovation/PC/251208--5-3.jpg\" alt=\"&lt;기존 본당 2층 복도&gt;\">\n  <figcaption class=\"side-caption\">&lt;기존 본당 2층 복도&gt;</figcaption>\n</figure>\n리노베이션 공사는 토요일과 주일에도 본당을 계속 사용하는 것을 전제로 진행되었다. 이에 설계 단계부터 시공 과정과 공간 사용을 함께 고려해야 했다. 전체적인 공간 구성은 유지하면서, 각 공간의 쓰임에 맞춰 필요한 시설을 보완하고 사용의 불편을 줄이는 데 집중했다.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-church-renovation/PC/251208--11-2.jpg\" alt=\"&lt;기존 본당 2층 회합실&gt;\">\n  <figcaption class=\"side-caption\">&lt;기존 본당 2층 회합실&gt;</figcaption>\n</figure>\n가장 큰 변화를 시도한 곳은 2층의 복도와 홀, 회합실이었다. 천장을 철거하고 3층 대예배당의 바닥을 지지하는 구조를 드러내어, 높이에 여유가 있는 공간을 만들었다. 1층과 3층에서는 오프닝 벽체를 거친 미장으로 마감해 건물이 품고 있던 높은 공간감이 두드러져 보이도록 했다.<br>\n새롭게 드러나거나 새로 설치한 면들에서는 재료의 질감이 느껴지도록 했다. 넓은 면적에는 표면이 거칠거나 요철이 있는 재료를 사용해 소리의 울림을 줄이거나, 재료들이 가진 색의 대비를 통해 공간의 깊이감을 더해 주어 내부 공간이 신체적으로 감각되길 원했다.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-church-renovation/PC/251208--16-3.jpg\" alt=\"&lt;기존 본당 3층 라운지&gt;\">\n  <figcaption class=\"side-caption\">&lt;기존 본당 3층 라운지&gt;</figcaption>\n</figure>\n<div class=\"side-space\" style=\"height: 12vh\" aria-hidden=\"true\"></div>\n<span style=\"font-style: italic\">처음 설계를 마쳤을 때는 기존 내부 공간의 따뜻한 재료감을 이어가는, 조금 평이한 안이었다. 예인교회 본당은 내가 전에 근무했던 설계사무소와 시공사가 각각 설계와 시공을 맡았던 건물이다. 그러다 보니 어떠한 변화를 만드는 것이 부담스러웠다. 건축을 처음 배운 교수님을 찾아뵙고 설계안을 보여드렸을 때, 아쉬워하시던 모습이 아직도 기억에 남는다. 그래서 클라이언트에게 양해를 구하고 철거가 시작될 때 현장에 앉아 처음부터 다시 설계를 진행했다.</span><br>\n<span style=\"font-style: italic\">어떠한 것을 만들 때 그것을 통해 무언가가 표현되거나 드러나지 않기를 바라는 마음이 생길 때가 있다. 그렇지만 그런 것은 존재하지 않기에 만드는 모든 것에 진심이 있어야 함을 생각하게 되었다. 먼지 많은 현장에서 같이 고생한 동료들에게도 감사함을 느낀다.</span>\n<br><br>\n",
   "gallery": [
     {
       "type": "photo",
@@ -182,7 +200,7 @@
       "north": null,
       "hideScale": false,
       "scale": null,
-      "pc": "assets/yaein-church-renovation/PC/15d4dbe9-8abd-4e5e-9797-5aa378922e42.jpg",
+      "pc": "assets/yaein-church-renovation/PC/261001--6-4.jpg",
       "mob": "assets/yaein-church-renovation/MOB/261001--9.jpg",
       "hidePc": false,
       "hideMob": false
@@ -477,7 +495,7 @@
       "rotation": 0
     },
     {
-      "src": "assets/yaein-church-renovation/PC/15d4dbe9-8abd-4e5e-9797-5aa378922e42.jpg",
+      "src": "assets/yaein-church-renovation/PC/261001--6-4.jpg",
       "class": "landscape",
       "alt": "20 YAEIN CHURCH RENOVATION",
       "fit": "auto",
@@ -745,5 +763,60 @@
       "images": []
     }
   },
-  "description": []
+  "description": [
+    {
+      "type": "text",
+      "html": "예인교회 본당은 건립 이후 20년 동안 교인들의 애정과 기억이 쌓여온 공간이다. 이 프로젝트는 그 시간의 가치를 존중하면서, 교인들에게 필요한 시설을 보완하고 기존 건축물의 내부 공간이 지닌 윤곽을 다시 드러내는 데서 출발했다.<br>본당은 크게 세 영역으로 구성된다. 3층과 4층에는 주일예배의 중심이 되는 대예배당이, 2층에는 소모임을 위한 회합실과 소예배당이, 1층에는 일상적인 만남과 교류가 이루어지는 카페가 자리한다.",
+      "htmlEn": "For twenty years, the congregation of Yaein Church has filled its main building with memories and grown attached to its spaces. We began by asking how we could honour those years, provide the facilities the congregation needed and bring the original contours of the interior back into view.<br>The building has three principal areas. The main hall, where the congregation gathers for Sunday worship, occupies the third and fourth floors. The second floor houses meeting rooms for small groups and a chapel. On the ground floor, a café offers a place to meet and talk throughout the week."
+    },
+    {
+      "type": "image",
+      "src": "assets/yaein-church-renovation/PC/251208--2-2.jpg",
+      "caption": "<기존 본당 1층 로비>",
+      "captionEn": "<1F lobby before renovation>"
+    },
+    {
+      "type": "text",
+      "html": "20년의 세월에도 내부 시설은 깔끔하게 관리되고 있었다. 다만 시기마다 필요에 따라 들여놓은 기성 수납가구와 층고가 높은 공간을 데우기 위한 난방기구, 필기를 위해 제작한 다양한 형태의 가구들이 공간 곳곳에 다소 무질서하게 배치되어 있었다. 2층의 기존 회합실들은 사용 방식이 바뀌어 신발을 벗고 이용하게 되면서, 신발 수납공간과 출입 방식에 대한 고려가 필요했다. 또한 준공 당시 여러 사정으로 내부 마감재와 조화를 이루지 못했던 필수 설비들을 정돈하는 것도 중요한 과제였다.",
+      "htmlEn": "The interior had been well cared for over the years. As needs arose, however, ready-made storage units, heaters for the high-ceilinged rooms and various pieces of furniture had accumulated in a somewhat haphazard arrangement.<br>People had begun taking off their shoes to use the second-floor meeting rooms, so we needed to reconsider the entrances. We also had to find a place for essential building services that, for various reasons, had never quite fitted in with the original finishes."
+    },
+    {
+      "type": "image",
+      "src": "assets/yaein-church-renovation/PC/251208--5-3.jpg",
+      "caption": "<기존 본당 2층 복도>",
+      "captionEn": "<2F corridor before renovation>"
+    },
+    {
+      "type": "text",
+      "html": "리노베이션 공사는 토요일과 주일에도 본당을 계속 사용하는 것을 전제로 진행되었다. 이에 설계 단계부터 시공 과정과 공간 사용을 함께 고려해야 했다. 전체적인 공간 구성은 유지하면서, 각 공간의 쓰임에 맞춰 필요한 시설을 보완하고 사용의 불편을 줄이는 데 집중했다.",
+      "htmlEn": "The church remained in use every Saturday and Sunday throughout the renovation. From the outset, we planned the sequence of construction around the way the congregation used the building. We kept the overall layout and concentrated on making each space easier to use, adding facilities where they were needed."
+    },
+    {
+      "type": "image",
+      "src": "assets/yaein-church-renovation/PC/251208--11-2.jpg",
+      "caption": "<기존 본당 2층 회합실>",
+      "captionEn": "<2F meeting room before renovation>"
+    },
+    {
+      "type": "text",
+      "html": "가장 큰 변화를 시도한 곳은 2층의 복도와 홀, 회합실이었다. 천장을 철거하고 3층 대예배당의 바닥을 지지하는 구조를 드러내어, 높이에 여유가 있는 공간을 만들었다. 1층과 3층에서는 오프닝 벽체를 거친 미장으로 마감해 건물이 품고 있던 높은 공간감이 두드러져 보이도록 했다.<br>새롭게 드러나거나 새로 설치한 면들에서는 재료의 질감이 느껴지도록 했다. 넓은 면적에는 표면이 거칠거나 요철이 있는 재료를 사용해 소리의 울림을 줄이거나, 재료들이 가진 색의 대비를 통해 공간의 깊이감을 더해 주어 내부 공간이 신체적으로 감각되길 원했다.",
+      "htmlEn": "The most substantial changes took place in the corridor, hall and meeting rooms on the second floor. We removed the ceiling to reveal the structure supporting the main hall floor above, giving the rooms more height. On the first and third floors, rough plaster around the openings draws attention to the vertical void.<br>We wanted visitors to notice the textures of the surfaces we uncovered and the ones we added. We used rough or ridged finishes across large areas to soften reverberation, while contrasts in colour between materials give the rooms a greater sense of depth. Together, these choices were intended to make the interior feel more tangible."
+    },
+    {
+      "type": "image",
+      "src": "assets/yaein-church-renovation/PC/251208--16-3.jpg",
+      "caption": "<기존 본당 3층 라운지>",
+      "captionEn": "<3F lounge before renovation>"
+    },
+    {
+      "type": "space",
+      "vh": 12
+    },
+    {
+      "type": "text",
+      "html": "<span style=\"font-style: italic\">처음 설계를 마쳤을 때는 기존 내부 공간의 따뜻한 재료감을 이어가는, 조금 평이한 안이었다. 예인교회 본당은 내가 전에 근무했던 설계사무소와 시공사가 각각 설계와 시공을 맡았던 건물이다. 그러다 보니 어떠한 변화를 만드는 것이 부담스러웠다. 건축을 처음 배운 교수님을 찾아뵙고 설계안을 보여드렸을 때, 아쉬워하시던 모습이 아직도 기억에 남는다. 그래서 클라이언트에게 양해를 구하고 철거가 시작될 때 현장에 앉아 처음부터 다시 설계를 진행했다.</span><br><span style=\"font-style: italic\">어떠한 것을 만들 때 그것을 통해 무언가가 표현되거나 드러나지 않기를 바라는 마음이 생길 때가 있다. 그렇지만 그런 것은 존재하지 않기에 만드는 모든 것에 진심이 있어야 함을 생각하게 되었다. 먼지 많은 현장에서 같이 고생한 동료들에게도 감사함을 느낀다.</span>",
+      "htmlEn": "<span style=\"font-style: italic\">My first design was a fairly conventional proposal that carried forward the warmth of the original materials. The practice I had worked for had designed the church, and the contractor I had worked for had built it. I felt the weight of making changes to their work. I still remember the look of disappointment on the face of the professor who first taught me architecture when I showed him the scheme. With the client’s consent, I sat down on site as demolition began and started again from scratch.</span><br><span style=\"font-style: italic\">Sometimes, when I make something, I wish it would say nothing and reveal nothing. I’ve come to realise that even that wish leaves a trace in the work. I am grateful, too, to the colleagues who worked alongside me in all that dust.</span>"
+    }
+  ],
+  "descriptionHtmlEn": "<br><br>\nFor twenty years, the congregation of Yaein Church has filled its main building with memories and grown attached to its spaces. We began by asking how we could honour those years, provide the facilities the congregation needed and bring the original contours of the interior back into view.<br>\nThe building has three principal areas. The main hall, where the congregation gathers for Sunday worship, occupies the third and fourth floors. The second floor houses meeting rooms for small groups and a chapel. On the ground floor, a café offers a place to meet and talk throughout the week.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-church-renovation/PC/251208--2-2.jpg\" alt=\"&lt;1F lobby before renovation&gt;\">\n  <figcaption class=\"side-caption\">&lt;1F lobby before renovation&gt;</figcaption>\n</figure>\nThe interior had been well cared for over the years. As needs arose, however, ready-made storage units, heaters for the high-ceilinged rooms and various pieces of furniture had accumulated in a somewhat haphazard arrangement.<br>\nPeople had begun taking off their shoes to use the second-floor meeting rooms, so we needed to reconsider the entrances. We also had to find a place for essential building services that, for various reasons, had never quite fitted in with the original finishes.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-church-renovation/PC/251208--5-3.jpg\" alt=\"&lt;2F corridor before renovation&gt;\">\n  <figcaption class=\"side-caption\">&lt;2F corridor before renovation&gt;</figcaption>\n</figure>\nThe church remained in use every Saturday and Sunday throughout the renovation. From the outset, we planned the sequence of construction around the way the congregation used the building. We kept the overall layout and concentrated on making each space easier to use, adding facilities where they were needed.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-church-renovation/PC/251208--11-2.jpg\" alt=\"&lt;2F meeting room before renovation&gt;\">\n  <figcaption class=\"side-caption\">&lt;2F meeting room before renovation&gt;</figcaption>\n</figure>\nThe most substantial changes took place in the corridor, hall and meeting rooms on the second floor. We removed the ceiling to reveal the structure supporting the main hall floor above, giving the rooms more height. On the first and third floors, rough plaster around the openings draws attention to the vertical void.<br>\nWe wanted visitors to notice the textures of the surfaces we uncovered and the ones we added. We used rough or ridged finishes across large areas to soften reverberation, while contrasts in colour between materials give the rooms a greater sense of depth. Together, these choices were intended to make the interior feel more tangible.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-church-renovation/PC/251208--16-3.jpg\" alt=\"&lt;3F lounge before renovation&gt;\">\n  <figcaption class=\"side-caption\">&lt;3F lounge before renovation&gt;</figcaption>\n</figure>\n<div class=\"side-space\" style=\"height: 12vh\" aria-hidden=\"true\"></div>\n<span style=\"font-style: italic\">My first design was a fairly conventional proposal that carried forward the warmth of the original materials. The practice I had worked for had designed the church, and the contractor I had worked for had built it. I felt the weight of making changes to their work. I still remember the look of disappointment on the face of the professor who first taught me architecture when I showed him the scheme. With the client’s consent, I sat down on site as demolition began and started again from scratch.</span><br>\n<span style=\"font-style: italic\">Sometimes, when I make something, I wish it would say nothing and reveal nothing. I’ve come to realise that even that wish leaves a trace in the work. I am grateful, too, to the colleagues who worked alongside me in all that dust.</span>\n<br><br>\n"
 }
