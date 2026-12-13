@@ -528,7 +528,22 @@
           ...(slot.hideScale ? { hideScale: true } : {}),
         }));
       out.title = [out.overview?.titleEn, out.overview?.subtitle].map((part) => String(part || "").replace(/\s*\n\s*/g, " ").trim()).filter(Boolean).join(" | ") || out.title || "";
-      out.descriptionHtml = descriptionHtml((out.description || []).filter((block) => !block.archived));
+      const visible = (out.description || []).filter(block => !block.archived);
+      out.descriptionHtml = descriptionHtml(visible);
+      const translated = visible.some(block => 
+        (block.type === "text" && block.htmlEn?.replace(/<[^>]*>/g, "").trim()) ||
+        (block.type === "image" && block.captionEn?.trim()));
+      if (translated) {
+        out.descriptionHtmlEn = descriptionHtml(visible.map(block => {
+          if (block.type === "text" && block.htmlEn?.replace(/<[^>]*>/g, "").trim())
+            return { ...block, html: block.htmlEn };
+          if (block.type === "image" && block.captionEn?.trim())
+            return { ...block, caption: block.captionEn };
+          return block;
+        }));
+      } else if (out.description.some(block => "htmlEn" in block || "captionEn" in block)) {
+        delete out.descriptionHtmlEn;
+      }
       return out;
     };
 
@@ -1243,7 +1258,7 @@
     };
 
     // AREA rows take a number and a unit. The number is stored in ㎡ (areaM2) and the value text is
-    // written from it; areaUnit is the unit the page shows first (a click on the page swaps them).
+    // The unit selector controls data entry. The public table starts in English and square metres.
     const PYEONG = 3.305785; // ㎡ per 평
     const isAreaField = (field) => /AREA/i.test(field.label || "") || field.areaM2 !== undefined;
     const areaCell = (field) => {
@@ -1280,34 +1295,65 @@
       return h("div", { class: "cell" }, input, unitSelect);
     };
 
+    const koTerms = {"STATUS":"상태","YEAR":"연도","LOCATION":"위치","PROGRAM":"용도","NUMBER OF FLOORS":"규모","PROJECT TYPE":"프로젝트 유형","BUILDING AREA":"건축면적","TOTAL FLOOR AREA":"연면적","SITE AREA":"대지면적","FLOOR AREA":"바닥면적","GROSS FLOOR AREA":"연면적","CLIENT":"건축주","CONSTRUCTION":"시공","PHOTOGRAPHER":"사진","COWORK":"협업","DESIGN":"설계","AREA":"면적","STRUCTURE":"구조","BUILT":"준공","IN PROGRESS":"진행 중","PROPOSAL":"계획안","RELIGIOUS":"종교시설","OFFICE":"업무시설","COMMERCIAL":"상업시설","RESIDENTIAL":"주거시설","RENOVATION":"리노베이션","REMODELING":"리모델링","NEW CONSTRUCTION":"신축","SUWON, KOREA":"경기도 수원시","SEOUL, KOREA":"서울특별시","INTERIOR":"인테리어"};
+    const koHint = value => {
+      const key = String(value || "").trim().replace(/\s+/g, " ").toUpperCase();
+      return koTerms[key] || (/^\d+F$/.test(key) ? "지상 " + key.slice(0,-1) + "층" : value);
+    };
+    let tableKo = false, bodyEn = false;
+    const languageBar = (options, current, select, note) => {
+      const bar = h("div", {style:"display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0"});
+      options.forEach((label, i) => bar.append(h("button", {
+        type:"button", style:"padding:5px 10px;border:1px solid currentColor",
+        onclick: () => { select(!!i); refresh(); }
+      }, label)));
+      const refresh = () => bar.querySelectorAll("button").forEach((button,i) => {
+        const active = current() === !!i;
+        button.style.color = active ? "var(--filt-key,#bd005e)" : "inherit";
+        button.style.fontWeight = active ? "bold" : "normal";
+        button.setAttribute("aria-pressed", String(active));
+      });
+      refresh();
+      bar.append(h("small", {}, note));
+      return bar;
+    };
     const overviewSection = () => {
       const list = h("div", { class: "sheet-list" });
       const fields = project.overview.fields;
       const render = () => {
         list.replaceChildren(...fields.map((field, index) => rowMenu(h("div", { class: "sheet-row field-row", dataset: { index } },
           dragHandle(),
-          linesInput(() => field.label, (value) => { field.label = value; }, {
-            placeholder: "항목",
-            onchange: render, // an AREA label switches the row to number + unit
-          }),
+          linesInput(() => tableKo ? field.labelKo : field.label, value => {
+            field[tableKo ? "labelKo" : "label"] = value;
+          }, { placeholder: tableKo ? koHint(field.label) || "한글 항목" : "항목", onchange: render }),
           isAreaField(field)
             ? areaCell(field)
             : h("div", { class: "cell" },
-              h("textarea", {
-                rows: String(field.value || "").split("\n").length,
-                value: field.value || "",
-                placeholder: "내용",
-                oninput: (event) => {
-                  field.value = event.target.value;
-                  event.target.rows = field.value.split("\n").length;
-                  markDirty();
-                },
-              })),
+              linesInput(() => tableKo ? field.valueKo : field.value, value => {
+                field[tableKo ? "valueKo" : "value"] = value;
+              }, { placeholder: tableKo ? koHint(field.value) || "한글 내용" : "내용" })),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         ), fields, field, render, field.label)));
       };
       render();
       sortable(list, fields, () => { render(); markDirty(); });
       return section("개요표", null, [
+        languageBar(["ENG","KOR"], () => tableKo, ko => { tableKo = ko; render(); }, "한글 빈칸은 회색 예시대로 표시됩니다. 면적은 공용이며 영문은 ㎡, 한글은 평으로 표시됩니다."),
         h("div", { class: "sheet" }, list),
         FiltAdd.line("개요 항목 추가", () => { fields.push({ label: "", value: "" }); render(); markDirty(); }),
       ]);
@@ -1710,11 +1756,15 @@
       const blocks = project.description;
       const list = h("div", { class: "sheet-list" });
       const textBlock = (block, index) => {
-        const area = h("div", { class: "block-text", contentEditable: "true", "data-placeholder": "본문" });
-        area.innerHTML = blockHtml(block);
+        const area = h("div", { class: "block-text", contentEditable: "true", "data-placeholder": bodyEn ? "English text" : "본문" });
+        area.innerHTML = bodyEn ? block.htmlEn || "" : blockHtml(block);
         area.addEventListener("input", () => {
-          block.html = sanitizeRich(area);
-          delete block.text;
+          if (bodyEn) block.htmlEn = sanitizeRich(area);
+          else { block.html = sanitizeRich(area); delete block.text; }
+
+
+
+
           markDirty();
         });
         // Enter is a line break (a blank line starts a new paragraph); pasted text arrives plain.
@@ -1732,7 +1782,8 @@
           dragHandle(), h("div", { class: "text-cell" }, tools, area)), blocks, block, render, "글");
       };
       const imageBlock = (block, index) => {
-        const caption = textInput(() => block.caption, (value) => { block.caption = value; }, { placeholder: "캡션" });
+        const key = bodyEn ? "captionEn" : "caption";
+        const caption = textInput(() => block[key], value => { block[key] = value; }, { placeholder: bodyEn ? "English caption" : "캡션" });
         previewStyle(caption, block.captionAlign, block.captionIndent);
         const replace = (files) => uploadMany([...files].slice(0, 1), PC, (_, src) => { block.src = src[PC]; render(); markDirty(); }, DESCRIPTION_SHRINK);
         return rowMenu(h("div", { class: "sheet-row image-row", dataset: { index } },
@@ -1792,7 +1843,9 @@
           markDirty();
         }, DESCRIPTION_SHRINK);
       });
-      return section("설명", null, [sheetBox,
+      return section("설명", null, [
+        languageBar(["KOR","ENG"], () => bodyEn, en => { bodyEn = en; render(); }, "영문이 비어 있으면 한글이 표시됩니다. 사진·여백·정렬·블록 추가 및 삭제는 두 언어에 함께 적용됩니다."),
+        sheetBox,
         FiltAdd.line("본문 추가", null, {
           actions: [
             ["글 추가", () => add({ type: "text", html: "" })],
@@ -1869,8 +1922,10 @@
         drawings.coordinateSrc = await resolve(drawings.coordinateSrc);
         drawings.scaleSrc = await resolve(drawings.scaleSrc);
       }
-      const srcs = [...(out.descriptionHtml || "").matchAll(/src="([^"]+)"/g)].map((match) => match[1]).filter((src) => !isExternal(src));
-      for (const src of new Set(srcs)) out.descriptionHtml = out.descriptionHtml.split(`src="${src}"`).join(`src="${await resolve(src)}"`);
+      for (const key of ["descriptionHtml", "descriptionHtmlEn"]) {
+        const srcs = [...(out[key] || "").matchAll(/src="([^"]+)"/g)].map((match) => match[1]).filter((src) => !isExternal(src));
+        for (const src of new Set(srcs)) out[key] = out[key].split(`src="${src}"`).join(`src="${await resolve(src)}"`);
+      }
       return out;
     };
 
@@ -1938,6 +1993,7 @@
 
     const loadProject = async (id) => {
       const { project: data } = await store.getProject(id);
+      tableKo = bodyEn = false;
       project = ensureShape(data);
       project.id = id;
       store.rememberProject(id, compile(project));
