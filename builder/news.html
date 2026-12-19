@@ -6,6 +6,9 @@
   <title>NEWS · FILT. BUILDER</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/suit-font@1.0.0/dist/suit.min.css">
   <style>
+    .news-pair { display: grid; gap: 1px; }
+    .news-pair > :nth-child(2) { border-top: 1px solid #ddd !important; }
+    .news-guide { padding: 8px 0; font-size: 13px; }
     .recruit-sheet textarea { display: block; width: 100%; min-width: 240px; min-height: 76px; padding: 8px; border: 0; background: #fff; color: inherit; font: inherit; line-height: 1.5; resize: vertical; }
     .recruit-note { margin-top: 8px; border: 1px solid #111; }
     .recruit-note textarea { display: block; width: 100%; min-height: 72px; padding: 8px; border: 0; background: #fff; color: inherit; font: inherit; line-height: 1.5; resize: vertical; }
@@ -36,12 +39,16 @@
         const { h, data } = ctx;
         data.news = data.news || [];
         data.recruit = data.recruit || [];
-        const cell = (obj, key, size = "mid", props) => h("td", { class: size }, ctx.input(obj, key, props));
-        const textBox = (obj, key, props = {}) => h("textarea", {
+        const paired = (obj, key, props, control) => h("div", { class: "news-pair" },
+          control(obj, key, { ...props, lang: "ko" }),
+          control(obj, key + "En", { lang: "en", placeholder: "English", "aria-label": (props?.["aria-label"] || key) + " 영문" }));
+        const cell = (obj, key, size = "mid", props) => h("td", { class: size },
+          key === "date" || key === "link" ? ctx.input(obj, key, props) : paired(obj, key, props, ctx.input));
+        const textBox = (obj, key, props) => paired(obj, key, props, (obj, key, props) => h("textarea", {
           rows: 3,
           oninput: (event) => { obj[key] = event.target.value; ctx.markDirty(); },
           ...props,
-        }, obj[key] ?? "");
+        }, obj[key] ?? ""));
 
         // NEWS retains its editorial fields; RECRUIT has dedicated hiring fields.
         // Drag a row by its number to reorder; right-click it to archive or delete.
@@ -90,6 +97,7 @@
           });
 
         return [
+          h("div", { class: "news-guide" }, "각 칸 위는 기본 문구, 아래는 영문입니다. 영문을 비우면 기본 문구를 사용합니다. 미리보기에서 페이지 여백을 누르면 한/영이 전환됩니다."),
           ctx.section(`NEWS (${data.news.length})`, null, sheet(data.news), addTop(data.news, "NEWS 행 추가 (맨 위)", () => ({ title: "", date: today(), type: "", author: "" }))),
           ctx.section(`RECRUIT (${data.recruit.length})`, null,
             recruitSheet(data.recruit),
