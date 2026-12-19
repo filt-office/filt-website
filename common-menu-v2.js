@@ -83,8 +83,8 @@
       '#filt-common-menu-v2 .office-name { position:absolute; top:330px; left:20px; width:180px; color:#000; font-size:12px; font-weight:600; line-height:1; letter-spacing:0; }',
       '#filt-common-menu-v2 .office-name p { margin:0; }',
       '#filt-common-menu-v2 .panel-menu { position:absolute; top:420px; left:20px; z-index:20; }',
-      '#filt-common-menu-v2 .panel-menu ul { margin:0; padding:0; list-style:none; }',
-      '#filt-common-menu-v2 .panel-menu a { display:block; color:#000; font-size:var(--filt-size-menu, 12px); font-weight:var(--filt-weight-menu, 400); line-height:var(--filt-line-menu, 1.6); text-decoration:none !important; transition:all var(--filt-motion-hover, .2s) ease; }',
+      '#filt-common-menu-v2 .panel-menu ul { display:flex; flex-direction:column; gap:6px; margin:0; padding:0; list-style:none; }',
+      '#filt-common-menu-v2 .panel-menu a { display:block; color:#000; font-size:calc(var(--filt-size-menu, 12px) * 1.25); font-weight:var(--filt-weight-menu, 400); line-height:var(--filt-line-menu, 1.6); text-decoration:none !important; transition:all var(--filt-motion-hover, .2s) ease; }',
       '#filt-common-menu-v2 .panel-menu a:hover { color:var(--filt-key, #BD005E); font-weight:700; transform:translateX(3px); }',
       '#filt-common-menu-v2 .panel-footer { position:absolute; bottom:0; left:0; width:100%; height:53px; padding:0; border-top:1px solid #000; background:transparent; }',
       '#filt-common-menu-v2 .filt-menu-contact { position:absolute; right:20px; bottom:12px; text-align:left; white-space:nowrap; }',
@@ -94,7 +94,7 @@
       '#filt-common-menu-v2 .panel-footer .filt-menu-contact a { display:block; width:max-content; font-size:12px; font-weight:400; line-height:19px; color:transparent !important; text-decoration:none; }',
       '#filt-common-menu-v2 .panel-footer .filt-menu-contact a:is(:hover,:focus-visible) { box-shadow:inset 0 -1px #fff; }',
       '#filt-common-menu-v2 .side-panel:not(.open) .filt-menu-contact { visibility:hidden; }',
-      '@media (max-height:545px) { #filt-common-menu-v2 .side-panel { overflow-y:auto; scrollbar-width:none; } #filt-common-menu-v2 .panel-footer { top:493px; bottom:auto; } }',
+      '@media (max-height:573px) { #filt-common-menu-v2 .side-panel { overflow-y:auto; scrollbar-width:none; } #filt-common-menu-v2 .panel-footer { top:521px; bottom:auto; } }',
       '#filt-common-menu-v2 .panel-footer svg { display:block; width:100%; height:100%; }',
       '#filt-common-menu-v2 .header-menu-btn, #filt-common-menu-v2 .mobile-menu-panel { display:none; }',
       (document.querySelector("[data-filt-works]") ? '@media (max-width: 1024px), (any-pointer: coarse) {' : (document.querySelector('[data-filt-project], .filt-project-mount, .filt-page[data-page="office"], .filt-page[data-page="news"]') ? '@media (max-width: 1024px), (any-pointer: coarse) {' : '@media (max-width:768px) {')),
@@ -105,20 +105,20 @@
       '  #filt-common-menu-v2 .side-panel { display:none; }',
       '  #filt-common-menu-v2 .filt-home-button.filt-home-button--mobile { z-index:999989 !important; }',
       '  #filt-common-menu-v2 .header-menu-btn { position:fixed; top:0; right:0; z-index:999992; display:flex; width:40px; height:40px; margin:0; padding:0; align-items:center; justify-content:center; border:0; background:transparent; cursor:pointer; appearance:none; -webkit-appearance:none; }',
-      '  #filt-common-menu-v2 .menu-plus { position:relative; width:20px; height:20px; color:#000; transition:transform .42s ease,color .15s .48s; }',
+      '  #filt-common-menu-v2 .menu-plus { position:relative; width:20px; height:20px; transform:scale(.85); color:#000; transition:transform .42s ease,color .15s .48s; }',
       '  #filt-common-menu-v2 .menu-plus::before, #filt-common-menu-v2 .menu-plus::after { content:""; position:absolute; left:0; top:9px; width:20px; height:2px; background:currentColor; }',
       '  #filt-common-menu-v2 .menu-plus::after { transform:rotate(90deg); }',
-      '  #filt-common-menu-v2 .header-menu-btn[aria-expanded="true"] .menu-plus { transform:rotate(45deg); color:#fff; transition-delay:0s; }',
+      '  #filt-common-menu-v2 .header-menu-btn[aria-expanded="true"] .menu-plus { transform:rotate(45deg) scale(.85); color:#fff; transition-delay:0s; }',
       '  #filt-common-menu-v2 .mobile-menu-panel { position:fixed; inset:0; z-index:999991; display:flex; width:100%; height:100vh; height:100dvh; max-width:none; max-height:none; flex-direction:column; border:0; background:#000; color:#fff; visibility:hidden; pointer-events:none; clip-path:circle(0px at calc(100% - 20px) 20px); transition:clip-path .65s cubic-bezier(.65,0,.25,1), visibility 0s linear .65s; }',
       '  #filt-common-menu-v2 .mobile-menu-panel.open { visibility:visible; pointer-events:auto; clip-path:circle(142% at calc(100% - 20px) 20px); transition:clip-path .65s cubic-bezier(.65,0,.25,1), visibility 0s; }',
-      '  #filt-common-menu-v2.is-navigating .mobile-menu-panel:not(.open) { transition:clip-path .30s cubic-bezier(.28,0,.18,1),visibility 0s linear .30s; }',
-      '  #filt-common-menu-v2.is-navigating .header-menu-btn[aria-expanded="false"] .menu-plus { transition:transform .25s ease,color .08s .17s; }',
       '  #filt-common-menu-v2 .menu-middle { flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; align-items:center; margin-top:40px; position:relative; padding:8px 20px; border-bottom:0.7px solid #fff; text-align:center; }',
       '  #filt-common-menu-v2 .mobile-menu-panel::before { content:""; position:absolute; top:0; left:0; width:100%; height:40px; box-sizing:border-box; border-bottom:0.7px solid #fff; pointer-events:none; }',
-      '  #filt-common-menu-v2 .menu-middle a { flex:none; display:block; color:#fff; font-size:clamp(26px,calc(var(--filt-size-menu-mobile,12px) * 2.5),36px); font-weight:var(--filt-weight-menu,400); line-height:1.6; padding-inline:14px; text-decoration:none; transition:color .2s; }',
+      '  #filt-common-menu-v2 .menu-middle a { flex:none; display:block; color:#fff; font-size:clamp(26px,calc(var(--filt-size-menu-mobile,12px) * 2.5),36px); font-weight:var(--filt-weight-menu,400); line-height:1.6; padding-inline:14px; text-decoration:none; -webkit-tap-highlight-color:transparent; }',
       '  #filt-common-menu-v2 .menu-middle a:first-child { margin-top:auto; }',
       '  #filt-common-menu-v2 .menu-middle a:last-child { margin-bottom:auto; }',
-      '  #filt-common-menu-v2 .menu-middle a:hover { color:var(--filt-key,#BD005E); }',
+      '  @media (hover:hover) { #filt-common-menu-v2 .menu-middle a:hover { color:var(--filt-key,#BD005E); } }',
+      '  #filt-common-menu-v2 .mobile-menu-panel a:is(:active,.is-selected) { color:#ed3434; transition:none; }',
+      '  #filt-common-menu-v2.reset-menu .mobile-menu-panel, #filt-common-menu-v2.reset-menu .menu-plus { transition:none; }',
       '  #filt-common-menu-v2 .menu-bottom { position:relative; flex:0 0 calc(72px + env(safe-area-inset-bottom,0px)); padding:10px 20px; background:#000; text-align:right; }',
       '  #filt-common-menu-v2 .menu-bottom .filt-menu-contact { bottom:calc(12px + env(safe-area-inset-bottom,0px)); }',
       '  #filt-common-menu-v2 .menu-bottom .filt-menu-contact a { line-height:24px; }',
@@ -247,7 +247,8 @@
     const scrollLock = [];
     function setMobileMenu(open) {
       if (mobilePanel.classList.contains('open') === open) return;
-      if (open) root.classList.remove('is-navigating');
+      if (open) root.classList.remove('reset-menu');
+      mobilePanel.querySelector('.is-selected')?.classList.remove('is-selected');
       mobilePanel.classList.toggle('open', open);
       mobileButton.setAttribute('aria-expanded', String(open));
       mobileButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
@@ -270,45 +271,27 @@
         }
       }
     }
-    let pending = null;
-    function cancelPending() {
-      if (!pending) return;
-      clearTimeout(pending.timer);
-      pending = null;
-    }
-    function navigate() {
-      if (!pending) return;
-      const href = pending.href;
-      cancelPending();
-      location.assign(href);
-    }
     mobileButton.addEventListener('click', () => {
-      cancelPending();
       setMobileMenu(!mobilePanel.classList.contains('open'));
     });
     const closeMobileMenu = () => setMobileMenu(false);
-    mobilePanel.addEventListener('transitionend', event => {
-      if (event.target === mobilePanel && event.propertyName === 'clip-path' &&
-          !mobilePanel.classList.contains('open')) navigate();
-    });
+    // Let the browser follow the link immediately, keeping the panel still during navigation.
     mobilePanel.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
-      if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
-          event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download') ||
-          !/^https?:$/.test(link.protocol)) return;
-      event.preventDefault();
-      if (pending) return;
-      // Start loading the destination during the closing motion, not after it.
-      root.classList.add('is-navigating');
-      pending = { href:link.href, timer:setTimeout(navigate, 130) };
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      mobilePanel.querySelector('.is-selected')?.classList.remove('is-selected');
+      link.classList.add('is-selected');
+      window.setTimeout(() => link.classList.remove('is-selected'), 450);
+    });
+    function resetMobileMenu() {
+      if (!mobilePanel.classList.contains('open')) return;
+      root.classList.add('reset-menu');
       closeMobileMenu();
-      if (reduced()) navigate();
-    });
-    window.addEventListener('pagehide', cancelPending);
+    }
     window.addEventListener('resize', () => {
-      if (!mobileButton.getClientRects().length) closeMobileMenu();
+      if (!mobileButton.getClientRects().length) resetMobileMenu();
     });
-    window.addEventListener('pagehide', closeMobileMenu);
+    window.addEventListener('pagehide', resetMobileMenu);
     root.addEventListener('keydown', event => {
       if (event.key !== 'Tab' || !mobilePanel.classList.contains('open')) return;
       const controls = [mobileButton, ...mobilePanel.querySelectorAll('a[href]')];
