@@ -595,7 +595,11 @@
     const people = data.people || [];
 
     // PC
+    const introduction = () => el("div", "office-introduction", data.introduction || "");
     const office = section("OFFICE");
+    office.inner.append(introduction());
+    const contactSec = section("CONTACT");
+    contactSec.sec.classList.add("contact");
     contact.forEach((entry) => {
       const item = el("div", "item");
       if (entry.link && entry.link.startsWith("mailto:")) {
@@ -606,9 +610,8 @@
         item.append(el("p", "", entry.text));
         if (entry.link) item.addEventListener("click", () => go(entry.link));
       }
-      office.inner.append(item);
+      contactSec.inner.append(item);
     });
-    office.sec.append(el("div", "sec__divider"));
 
     const personItem = (person) => {
       const item = el("div", `item person${person.principal ? " principal" : ""}`);
@@ -664,18 +667,21 @@
     const teamInner = el("div", "sec__inner");
     teamInner.append(...others.map((person) => withPhoto(person, personItem(person))));
     teamSec.append(el("div", "sec__divider"), teamInner, el("div", "sec__divider"));
-    const desktop = desktopFrame([office.sec, peopleSec.sec, teamSec], right);
+    const desktop = desktopFrame([office.sec, peopleSec.sec, teamSec, contactSec.sec], right);
     desktop.dataset.page = "office";
 
     // Mobile
     const officeContent = el("div", "office-content");
-    const officeSection = el("div", "office-section");
+    officeContent.append(introduction());
+    const contactContent = el("div", "office-content contact-content");
+    contactContent.hidden = true;
+    const contactSection = el("div", "office-section");
     contact.forEach((entry) => {
       const line = el("p", "", entry.mobileText || entry.text);
       if (entry.link) line.addEventListener("click", () => go(entry.link));
-      officeSection.append(line);
+      contactSection.append(line);
     });
-    officeContent.append(officeSection);
+    contactContent.append(contactSection);
 
     const peopleContent = el("div", "people-content");
     peopleContent.hidden = true;
@@ -711,9 +717,14 @@
     });
 
     const mobile = mobileFrame(
-      [{ id: "office", label: "Office" }, { id: "people", label: "People" }],
-      (id) => { officeContent.hidden = id !== "office"; peopleContent.hidden = id !== "people"; },
-      [officeContent, peopleContent],
+      [{ id: "office", label: "Office" }, { id: "people", label: "People" }, { id: "contact", label: "Contact" }],
+      (id) => {
+        officeContent.hidden = id !== "office";
+        peopleContent.hidden = id !== "people";
+        contactContent.hidden = id !== "contact";
+        window.scrollTo(0, 0);
+      },
+      [officeContent, peopleContent, contactContent],
     );
     mobile.dataset.page = "office";
 

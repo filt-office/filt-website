@@ -356,6 +356,31 @@ body.menu-open .filt-page .info-desktop .left {
 .filt-page .item p { margin: 0; padding: 0; line-height: calc(var(--filt-line-list, 1.6) * 1.125); }
 .filt-page .item a { color: inherit; text-decoration: none; line-height: calc(var(--filt-line-list, 1.6) * 1.125); }
 
+/* OFFICE: let the left column scroll as a whole when content exceeds the viewport. */
+.filt-page .info-desktop[data-page="office"] .left {
+  display: block;
+  height: 100vh;
+  overflow-y: auto;
+  min-width: 0;
+}
+.filt-page .info-desktop[data-page="office"] .sec.empty { height: 10vh; }
+.filt-page .info-desktop[data-page="office"] .sec { overflow: visible; }
+.filt-page .info-desktop[data-page="office"] .sec__inner {
+  height: auto;
+  overflow: visible;
+  padding-bottom: 22px;
+}
+.filt-page .office-introduction {
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: var(--filt-size-list, 12px);
+  line-height: 1.7;
+}
+.filt-page .info-desktop .office-introduction { margin: 0 20px; max-width: 68em; }
+.filt-page .info-desktop .sec.contact .item { display: block; margin-right: 20px; }
+.filt-page .info-mobile .office-introduction { font-size: 12px; padding-bottom: 24px; }
+
 /* PEOPLE */
 .filt-page .sec.people .item.person {
   display: block;
