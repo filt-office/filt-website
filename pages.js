@@ -595,7 +595,45 @@
     const people = data.people || [];
 
     // PC
-    const introduction = () => el("div", "office-introduction", data.introduction || "");
+    const copy = { ko: data.introduction || "", en: data.introductionEn || "" };
+    let language = copy.ko.trim() ? "ko" : "en";
+    const bilingual = Boolean(copy.ko.trim() && copy.en.trim());
+    const intros = [];
+    const paintIntro = (node) => {
+      node.lang = language;
+      node.textContent = copy[language];
+      if (bilingual) {
+        node.title = language === "ko" ? "Switch to English" : "한국어로 보기";
+        node.setAttribute("aria-description", node.title);
+      }
+    };
+    const introduction = () => {
+      const node = el("div", "office-introduction");
+      intros.push(node);
+      paintIntro(node);
+      if (!bilingual) return node;
+      node.tabIndex = 0;
+      node.setAttribute("role", "button");
+      node.style.cursor = "pointer";
+      const toggle = () => {
+        language = language === "ko" ? "en" : "ko";
+        intros.forEach(paintIntro);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          node.animate?.([{ opacity: 0.65 }, { opacity: 1 }], { duration: 180 });
+        }
+      };
+      node.addEventListener("click", () => {
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed && node.contains(selection.anchorNode)) return;
+        toggle();
+      });
+      node.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) toggle();
+      });
+      return node;
+    };
     const office = section("OFFICE");
     office.inner.append(introduction());
     const contactSec = section("CONTACT");
