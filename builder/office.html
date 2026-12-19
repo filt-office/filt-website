@@ -56,12 +56,16 @@
         const cell = (obj, key, size = "mid", props) => h("td", { class: size }, ctx.input(obj, key, props));
         const add = (list, item) => () => { list.push(item()); ctx.rerender(); ctx.markDirty(); };
 
-        const office = ctx.section("OFFICE · 사무실 소개", null,
+        const introField = (key, language, lang) => h("label", { style: "display:block; margin-bottom:12px" },
+          h("span", { style: "display:block; margin-bottom:5px" }, language),
           h("textarea", {
-            class: "office-intro-field", rows: 12, "aria-label": "사무실 소개글",
-            value: data.introduction || "",
-            oninput: (event) => { data.introduction = event.target.value; ctx.markDirty(); },
+            class: "office-intro-field", rows: 12, lang, "aria-label": "사무실 소개글 · " + language,
+            value: data[key] || "",
+            oninput: (event) => { data[key] = event.target.value; ctx.markDirty(); },
           }));
+        const office = ctx.section("OFFICE · 사무실 소개", null,
+          introField("introduction", "한국어", "ko"),
+          introField("introductionEn", "English", "en"));
         const contact = ctx.section("CONTACT · 연락처",
           null,
           ctx.sheet(["#", "표시 문구", "모바일 문구 (다를 때만)", "링크"], data.contact.map((entry, index) => {
