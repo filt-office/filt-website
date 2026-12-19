@@ -370,6 +370,13 @@ body.menu-open .filt-page .info-desktop .left {
   overflow: visible;
   padding-bottom: 22px;
 }
+.filt-page .info-desktop[data-page="office"] .sec.empty + .sec > .sec__inner,
+.filt-page .info-desktop[data-page="office"] .sec.people + .sec.people > .sec__inner {
+  padding-bottom: 64px;
+}
+.filt-page .info-desktop[data-page="office"] .sec.people > .sec__divider:last-child {
+  display: none;
+}
 .filt-page .office-introduction {
   white-space: pre-line;
   word-break: keep-all;
