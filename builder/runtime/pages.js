@@ -264,8 +264,8 @@
   <defs><mask id="filt-contact-cutout" x="0" y="0" width="100%" height="100%" style="mask-type:luminance">
     <rect width="100%" height="100%" fill="white"/>
     <g fill="black" style="font-size:12px;font-weight:400;letter-spacing:.4px">
-      <text x="20" y="51" dominant-baseline="central">T | +82 (0)2 336 9729</text>
-      <text x="20" y="70" dominant-baseline="central">E | office@filt.kr</text>
+      <text x="20" y="16.5" dominant-baseline="central">T | +82 (0)2 336 9729</text>
+      <text x="20" y="35.5" dominant-baseline="central">E | office@filt.kr</text>
     </g>
   </mask></defs>
   <rect width="100%" height="100%" fill="black" mask="url(#filt-contact-cutout)"/>
