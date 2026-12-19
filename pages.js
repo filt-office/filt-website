@@ -260,16 +260,16 @@
     });
     nav.append(list);
     const footer = el("footer", "panel-footer");
-    const footerSvg = svgEl("svg", { width: "100%", height: "100%", role: "img", "aria-label": "ESSAYS AND DRAWINGS" });
-    const mask = svgEl("mask", { id: "filt-home-v2-footer-text-cutout", x: "0", y: "0", width: "100%", height: "100%", style: "mask-type: luminance;" });
-    const footerText = svgEl("text", { x: "20", y: "17.5", "dominant-baseline": "central", fill: "black", style: "font-size:12px; font-weight:200; letter-spacing:0.6px;" });
-    footerText.textContent = "ESSAYS AND DRAWINGS";
-    mask.append(svgEl("rect", { width: "100%", height: "100%", fill: "white" }), footerText);
-    const defs = svgEl("defs");
-    defs.append(mask);
-    footerSvg.append(defs, svgEl("rect", { width: "100%", height: "100%", fill: "black", mask: "url(#filt-home-v2-footer-text-cutout)" }));
-    footer.append(footerSvg);
-    footer.insertAdjacentHTML("beforeend", '<div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div>');
+    footer.innerHTML = `<svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs><mask id="filt-contact-cutout" x="0" y="0" width="100%" height="100%" style="mask-type:luminance">
+    <rect width="100%" height="100%" fill="white"/>
+    <g fill="black" style="font-size:12px;font-weight:400;letter-spacing:.4px">
+      <text x="20" y="51" dominant-baseline="central">T | +82 (0)2 336 9729</text>
+      <text x="20" y="70" dominant-baseline="central">E | office@filt.kr</text>
+    </g>
+  </mask></defs>
+  <rect width="100%" height="100%" fill="black" mask="url(#filt-contact-cutout)"/>
+</svg><div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div>`;
     panel.append(logoButton, officeName, el("div", "vert"), el("div", "divider-top"), nav, footer);
 
     const gallery = el("main", "slide-gallery");
@@ -316,7 +316,13 @@
       menuReturn = Boolean(marker && Date.now() - marker.at >= 0 && Date.now() - marker.at < 15000
         && normalize(marker.to) === normalize(location.pathname));
     } catch (error) { /* storage unavailable */ }
-    const skipOnEntry = navigationType !== "reload" && (navigationType === "back_forward" || menuReturn);
+    let logoReturn = false;
+    try {
+      const age = Date.now() - Number(sessionStorage.getItem("filt-logo-return"));
+      sessionStorage.removeItem("filt-logo-return");
+      logoReturn = age >= 0 && age < 15000 && navigationType !== "back_forward";
+    } catch (_) {}
+    const skipOnEntry = logoReturn || (navigationType !== "reload" && (navigationType === "back_forward" || menuReturn));
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // ----- slideshow
@@ -403,35 +409,44 @@
     // Complete the mark before returning home.
     let logoFrame;
     let returning = false;
-    window.addEventListener("pagehide", () => {
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
       cancelAnimationFrame(logoFrame);
       returning = false;
       logoPaths.forEach((path, i) => path.setAttribute("d", HOME_LOGO[i]));
     });
-    logoButton.addEventListener("click", (event) => {
-      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (returning || !introDone) return;
+    const animateMark = (reverse) => {
       returning = true;
-      const from = logoPaths.map((path) => parseSegment(path.getAttribute("d")));
-      const to = HOME_LOGO_OPEN;
-      const duration = designMs("--filt-logo-morph", 800);
+      const compact = HOME_LOGO.map(parseSegment);
+      const duration = designMs("--filt-logo-morph", 800) * (reverse ? 0.65 : 1);
       const ease = gsapEase(designValue("--filt-logo-ease") || "power2.inOut");
+      const draw = (progress) => {
+        logoPaths.forEach((path, i) => {
+          const v = compact[i].map((value, j) => value + (HOME_LOGO_OPEN[i][j] - value) * progress);
+          path.setAttribute("d", `M${v[0]},${v[1]}L${v[2]},${v[3]}`);
+        });
+      };
+      draw(reverse ? 1 : 0);
       let start;
       const tick = (now) => {
         if (start === undefined) start = now;
         const t = reduced || !duration ? 1 : Math.min(1, (now - start) / duration);
-        logoPaths.forEach((path, i) => {
-          const v = from[i].map((value, j) => value + (to[i][j] - value) * ease(t));
-          path.setAttribute("d", `M${v[0]},${v[1]}L${v[2]},${v[3]}`);
-        });
+        draw(ease(reverse ? 1 - t : t));
         if (t < 1) logoFrame = requestAnimationFrame(tick);
+        else if (reverse) returning = false;
         else {
+          try { sessionStorage.setItem("filt-logo-return", String(Date.now())); } catch (_) {}
           go(logoButton.href);
-          returning = false;
+          if (window !== window.top) animateMark(true);
         }
       };
       logoFrame = requestAnimationFrame(tick);
+    };
+    logoButton.addEventListener("click", (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (returning || !introDone) return;
+      animateMark(false);
     });
 
     // ----- intro
@@ -578,7 +593,11 @@
       if (event.persisted) { finishIntro(); startAuto(); }
     });
     // Runs once the root is in the page.
-    root.start = () => (skipOnEntry ? finishIntro() : playIntro());
+    root.start = () => {
+      if (!skipOnEntry) return playIntro();
+      finishIntro();
+      if (logoReturn && !reduced) animateMark(true);
+    };
     return root;
   };
 

@@ -39,14 +39,16 @@
       '    <li><a href="/works_list">WORKS</a></li>',
       '  </ul></nav>',
       '  <footer class="panel-footer">',
-      '    <svg width="100%" height="100%" role="img" aria-label="ESSAYS AND DRAWINGS" xmlns="http://www.w3.org/2000/svg">',
-      '      <defs><mask id="footer-text-cutout" x="0" y="0" width="100%" height="100%" style="mask-type:luminance;">',
+      '    <svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">',
+      '      <defs><mask id="filt-contact-cutout" x="0" y="0" width="100%" height="100%" style="mask-type:luminance">',
       '        <rect width="100%" height="100%" fill="white"/>',
-      '        <text x="20" y="17.5" dominant-baseline="central" fill="black" style="font-size:12px;font-weight:200;letter-spacing:.6px;">ESSAYS AND DRAWINGS</text>',
+      '        <g fill="black" style="font-size:12px;font-weight:400;letter-spacing:.4px">',
+      '          <text x="20" y="51" dominant-baseline="central">T | +82 (0)2 336 9729</text>',
+      '          <text x="20" y="70" dominant-baseline="central">E | office@filt.kr</text>',
+      '        </g>',
       '      </mask></defs>',
-      '      <rect width="100%" height="100%" fill="black" mask="url(#footer-text-cutout)"/>',
-      '    </svg>',
-      '    <div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div>',
+      '      <rect width="100%" height="100%" fill="black" mask="url(#filt-contact-cutout)"/>',
+      '    </svg><div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div>',
       '  </footer>',
       '</aside>'
     ].join('\n');
@@ -61,7 +63,7 @@
       '    <a href="/office">OFFICE</a>',
       '    <a href="/news">NEWS</a>',
       '  </nav>',
-      '  <div class="menu-bottom"><a href="/000">ESSAY &amp; DRAWING</a><div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div></div>',
+      '  <div class="menu-bottom"><div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div></div>',
       '</aside>'
     ].join('\n');
 
@@ -88,6 +90,9 @@
       '#filt-common-menu-v2 .filt-menu-contact { position:absolute; right:20px; bottom:12px; text-align:left; white-space:nowrap; }',
       '#filt-common-menu-v2 .filt-menu-contact a { display:block; font-size:12px; font-weight:400; line-height:1.55; color:#fff; text-decoration:none; }',
       '#filt-common-menu-v2 .filt-menu-contact a:hover, #filt-common-menu-v2 .filt-menu-contact a:focus-visible { text-decoration:underline; }',
+      '#filt-common-menu-v2 .panel-footer .filt-menu-contact { position:absolute; top:41.5px; left:20px; right:auto; bottom:auto; text-align:left; white-space:nowrap; }',
+      '#filt-common-menu-v2 .panel-footer .filt-menu-contact a { display:block; width:max-content; font-size:12px; font-weight:400; line-height:19px; color:transparent !important; text-decoration:none; }',
+      '#filt-common-menu-v2 .panel-footer .filt-menu-contact a:is(:hover,:focus-visible) { box-shadow:inset 0 -1px #fff; }',
       '#filt-common-menu-v2 .side-panel:not(.open) .filt-menu-contact { visibility:hidden; }',
       '@media (max-height:580px) { #filt-common-menu-v2 .side-panel { overflow-y:auto; scrollbar-width:none; } #filt-common-menu-v2 .panel-footer { top:493px; bottom:auto; } }',
       '#filt-common-menu-v2 .panel-footer svg { display:block; width:100%; height:100%; }',
@@ -106,16 +111,16 @@
       '  #filt-common-menu-v2 .header-menu-btn[aria-expanded="true"] .menu-plus { transform:rotate(45deg); color:#fff; transition-delay:0s; }',
       '  #filt-common-menu-v2 .mobile-menu-panel { position:fixed; inset:0; z-index:999991; display:flex; width:100%; height:100vh; height:100dvh; max-width:none; max-height:none; flex-direction:column; border:0; background:#000; color:#fff; visibility:hidden; pointer-events:none; clip-path:circle(0px at calc(100% - 20px) 20px); transition:clip-path .65s cubic-bezier(.65,0,.25,1), visibility 0s linear .65s; }',
       '  #filt-common-menu-v2 .mobile-menu-panel.open { visibility:visible; pointer-events:auto; clip-path:circle(142% at calc(100% - 20px) 20px); transition:clip-path .65s cubic-bezier(.65,0,.25,1), visibility 0s; }',
-      '  #filt-common-menu-v2 .menu-middle { flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; align-items:center; margin-top:clamp(44px,16dvh,150px); padding:8px 20px; border-block:1px solid #fff; text-align:center; }',
+      '  #filt-common-menu-v2 .menu-middle { flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; align-items:center; margin-top:40px; position:relative; padding:8px 20px; border-bottom:0.7px solid #fff; text-align:center; }',
+      '  #filt-common-menu-v2 .mobile-menu-panel::before { content:""; position:absolute; top:0; left:0; width:100%; height:40px; box-sizing:border-box; border-bottom:0.7px solid #fff; pointer-events:none; }',
       '  #filt-common-menu-v2 .menu-middle a { flex:none; display:block; color:#fff; font-size:clamp(26px,calc(var(--filt-size-menu-mobile,12px) * 2.5),36px); font-weight:var(--filt-weight-menu,400); line-height:1.6; padding-inline:14px; text-decoration:none; transition:color .2s; }',
       '  #filt-common-menu-v2 .menu-middle a:first-child { margin-top:auto; }',
       '  #filt-common-menu-v2 .menu-middle a:last-child { margin-bottom:auto; }',
       '  #filt-common-menu-v2 .menu-middle a:hover { color:var(--filt-key,#BD005E); }',
       '  #filt-common-menu-v2 .menu-bottom { position:relative; flex:0 0 calc(100px + env(safe-area-inset-bottom,0px)); padding:10px 20px; background:#000; text-align:right; }',
-      '  #filt-common-menu-v2 .menu-bottom > a { color:#fff; font-size:12px; font-weight:400; text-decoration:none; }',
       '  #filt-common-menu-v2 .menu-bottom .filt-menu-contact { bottom:calc(12px + env(safe-area-inset-bottom,0px)); }',
       '  #filt-common-menu-v2 .menu-bottom .filt-menu-contact a { line-height:24px; }',
-      '  @media (max-height:400px) { #filt-common-menu-v2 .menu-middle { margin-top:42px; } #filt-common-menu-v2 .menu-middle a { font-size:26px; line-height:1.5; } }',
+      '  @media (max-height:400px) { #filt-common-menu-v2 .menu-middle a { font-size:26px; line-height:1.5; } }',
       '}',
       // HOME (window.FILT_MENU_MODE = 'home'): the panel stays open over the photos; no mobile menu.
       '#filt-common-menu-v2.is-home .side-panel { transition:none; cursor:default; }',
@@ -189,7 +194,7 @@
       returning = false;
       paths.forEach((path, i) => path.setAttribute('d', initialPaths[i]));
     }
-    window.addEventListener('pagehide', resetLogo);
+    window.addEventListener('pageshow', event => { if (event.persisted) resetLogo(); });
     const homeMode = window.FILT_MENU_MODE === 'home';
     let panelOpen = homeMode;
     if (homeMode) {
@@ -229,8 +234,9 @@
         });
         if (t < 1) logoFrame = requestAnimationFrame(tick);
         else {
+          try { sessionStorage.setItem('filt-logo-return', String(Date.now())); } catch (_) {}
           location.assign(logoBtn.href);
-          setTimeout(resetLogo, 1000);
+          if (window !== window.top) setTimeout(resetLogo, 1000);
         }
       };
       logoFrame = requestAnimationFrame(tick);
