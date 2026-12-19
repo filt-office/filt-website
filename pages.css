@@ -35,7 +35,7 @@
    the design system (--filt-*, design.js) with the widget's values as fallbacks. */
 .filt-page #filt-pc-home-v2 {
   --panel-width: 240px;
-  --footer-height: 35px; /* the panel footer and the project caption share this height */
+  --footer-height: 87.5px;
   --project-title-width: 360px;
   --panel-font: var(--filt-font-family, "Suit", "Pretendard Variable", "Pretendard", "Noto Sans KR", sans-serif);
   width: 100%;
@@ -150,6 +150,13 @@
   background: transparent;
 }
 .filt-page #filt-pc-home-v2 .panel-footer svg { display: block; }
+.filt-page #filt-pc-home-v2 .filt-menu-contact { position:absolute; right:20px; bottom:12px; text-align:left; white-space:nowrap; }
+.filt-page #filt-pc-home-v2 .filt-menu-contact a { display:block; font-size:12px; font-weight:400; line-height:1.55; color:#fff; text-decoration:none; }
+.filt-page #filt-pc-home-v2 .filt-menu-contact a:hover, .filt-page #filt-pc-home-v2 .filt-menu-contact a:focus-visible { text-decoration:underline; }
+@media (max-height: 580px) {
+  .filt-page #filt-pc-home-v2 .side-panel { overflow-y:auto; scrollbar-width:none; }
+  .filt-page #filt-pc-home-v2 .panel-footer { top:493px; bottom:auto; }
+}
 
 .filt-page #filt-pc-home-v2 .slide-gallery {
   position: fixed;
