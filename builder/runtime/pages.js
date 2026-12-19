@@ -24,6 +24,26 @@
   // Uploaded images are stored as relative paths (assets/pages/PC/x.jpg) and served from the images repo.
   const imagesBase = "https://filt-office.github.io/filt-website-images/";
   const resolveAsset = (src) => (src ? new URL(src, /^assets\//.test(src) ? imagesBase : templateBase).href : "");
+  // Keep the home URL on phones while showing the same WORKS list and intro.
+  // Start before pages.css so only the WORKS layout and menu are mounted.
+  if (page === "home" && matchMedia("(max-width: 1024px), (any-pointer: coarse)").matches) {
+    delete mount.dataset.filtPage;
+    mount.dataset.filtWorks = "";
+    const works = document.createElement("script");
+    works.src = new URL("works.js", templateBase).href;
+    works.dataset.view = "list";
+    works.dataset.projectPage = script.dataset.projectPage || "/project";
+    if (script.dataset.worksSrc) works.dataset.worksSrc = script.dataset.worksSrc;
+    works.onerror = () => {
+      const link = document.createElement("a");
+      link.href = script.dataset.worksUrl || "/works_list";
+      link.textContent = "WORKS";
+      mount.replaceChildren(link);
+    };
+    script.after(works);
+    return;
+  }
+
   const worksUrl = script.dataset.worksUrl || "/works_list";
 
   const addLink = (key, href) => {
@@ -240,7 +260,7 @@
 
     const panel = el("aside", "side-panel");
     const logoButton = el("a", "logo-btn");
-    logoButton.href = "/home";
+    logoButton.href = "/";
     logoButton.setAttribute("aria-label", "홈으로 이동");
     const menuLogoSvg = svgEl("svg", { viewBox: "0 0 240 410" });
     const logoPaths = HOME_LOGO.map((d) => menuLogoSvg.appendChild(svgEl("path", { d })));
@@ -604,16 +624,6 @@
   // ---------- HOME ----------
   const renderHome = (data) => {
     const target = data.worksLink || worksUrl;
-    const mobileHome = window.matchMedia("(max-width: 1024px), (any-pointer: coarse)").matches;
-    if (mobileHome) {
-      const next = new URL(target, location.href);
-      const path = (url) => url.pathname.replace(/\/+$/, "");
-      if (next.origin !== location.origin || path(next) !== path(location)) {
-        location.replace(next.href);
-      }
-      return;
-    }
-
     const home = buildHomePC(data, target);
     mount.replaceChildren(home);
     home.start();

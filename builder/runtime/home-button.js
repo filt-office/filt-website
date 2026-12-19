@@ -28,7 +28,7 @@
     const link = document.createElement('a');
     link.id = id;
     link.className = className;
-    link.href = '/home';
+    link.href = '/';
     link.setAttribute('aria-label', '홈으로 이동');
     link.setAttribute('title', '홈으로 이동');
     return link;
