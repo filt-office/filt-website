@@ -363,6 +363,15 @@ body.menu-open .filt-page .info-desktop .left {
   overflow-y: auto;
   min-width: 0;
 }
+/* Use a painted border so fractional layout positions cannot round a thin heading rule away. */
+.filt-page .info-desktop[data-page="office"] .sec__header > .sec__divider {
+  display: block;
+  visibility: visible;
+  width: 100%;
+  height: 0;
+  border-top: 0.5px solid #000;
+  background: none;
+}
 .filt-page .info-desktop[data-page="office"] .sec.empty { height: 10vh; }
 .filt-page .info-desktop[data-page="office"] .sec { overflow: visible; }
 .filt-page .info-desktop[data-page="office"] .sec__inner {
