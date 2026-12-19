@@ -239,7 +239,9 @@
     overlay.append(svg);
 
     const panel = el("aside", "side-panel");
-    const logoButton = el("div", "logo-btn");
+    const logoButton = el("a", "logo-btn");
+    logoButton.href = "/home";
+    logoButton.setAttribute("aria-label", "홈으로 이동");
     const menuLogoSvg = svgEl("svg", { viewBox: "0 0 240 410" });
     const logoPaths = HOME_LOGO.map((d) => menuLogoSvg.appendChild(svgEl("path", { d })));
     logoButton.append(menuLogoSvg);
@@ -260,13 +262,14 @@
     const footer = el("footer", "panel-footer");
     const footerSvg = svgEl("svg", { width: "100%", height: "100%", role: "img", "aria-label": "ESSAYS AND DRAWINGS" });
     const mask = svgEl("mask", { id: "filt-home-v2-footer-text-cutout", x: "0", y: "0", width: "100%", height: "100%", style: "mask-type: luminance;" });
-    const footerText = svgEl("text", { x: "20", y: "50%", "dominant-baseline": "central", fill: "black", style: "font-size:12px; font-weight:200; letter-spacing:0.6px;" });
+    const footerText = svgEl("text", { x: "20", y: "17.5", "dominant-baseline": "central", fill: "black", style: "font-size:12px; font-weight:200; letter-spacing:0.6px;" });
     footerText.textContent = "ESSAYS AND DRAWINGS";
     mask.append(svgEl("rect", { width: "100%", height: "100%", fill: "white" }), footerText);
     const defs = svgEl("defs");
     defs.append(mask);
     footerSvg.append(defs, svgEl("rect", { width: "100%", height: "100%", fill: "black", mask: "url(#filt-home-v2-footer-text-cutout)" }));
     footer.append(footerSvg);
+    footer.insertAdjacentHTML("beforeend", '<div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div>');
     panel.append(logoButton, officeName, el("div", "vert"), el("div", "divider-top"), nav, footer);
 
     const gallery = el("main", "slide-gallery");
@@ -397,15 +400,21 @@
     document.addEventListener("visibilitychange", startAuto);
     window.addEventListener("pagehide", () => clearInterval(autoTimer));
 
-    // ----- menu logo: opens and closes by moving the segment endpoints (no library)
-    const small = logoPaths.map((path) => parseSegment(path.getAttribute("d")));
-    let big = false;
+    // Complete the mark before returning home.
     let logoFrame;
-    logoButton.addEventListener("click", () => {
+    let returning = false;
+    window.addEventListener("pagehide", () => {
       cancelAnimationFrame(logoFrame);
+      returning = false;
+      logoPaths.forEach((path, i) => path.setAttribute("d", HOME_LOGO[i]));
+    });
+    logoButton.addEventListener("click", (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (returning || !introDone) return;
+      returning = true;
       const from = logoPaths.map((path) => parseSegment(path.getAttribute("d")));
-      big = !big;
-      const to = big ? HOME_LOGO_OPEN : small;
+      const to = HOME_LOGO_OPEN;
       const duration = designMs("--filt-logo-morph", 800);
       const ease = gsapEase(designValue("--filt-logo-ease") || "power2.inOut");
       let start;
@@ -417,6 +426,10 @@
           path.setAttribute("d", `M${v[0]},${v[1]}L${v[2]},${v[3]}`);
         });
         if (t < 1) logoFrame = requestAnimationFrame(tick);
+        else {
+          go(logoButton.href);
+          returning = false;
+        }
       };
       logoFrame = requestAnimationFrame(tick);
     });

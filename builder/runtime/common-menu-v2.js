@@ -5,16 +5,6 @@
   document.getElementById('filt-common-menu')?.remove();
   document.getElementById('filt-common-menu-styles')?.remove();
 
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  }
-
   function mount() {
     if (!document.body || document.getElementById(ROOT_ID)) return;
 
@@ -24,7 +14,7 @@
     const sidebarMarkup = [
       '  <!-- ✅ 사이드메뉴 -->',
       '<aside class="side-panel" id="panel">',
-      '  <div class="logo-btn" id="logoBtn">',
+      '  <a class="logo-btn" id="logoBtn" href="/home" aria-label="홈으로 이동">',
       '    <svg viewBox="0 0 240 410" xmlns="http://www.w3.org/2000/svg">',
       '      <path id="f-2" class="cls-1" d="M28.2,265.02v54.66"/>',
       '      <path id="f-1" class="cls-1" d="M25.78,267.47h19.22"/>',
@@ -39,7 +29,7 @@
       '      <path id="i-2" class="cls-1" d="M42,293.27v26.4"/>',
       '      <path id="l-3" class="cls-1" d="M67.81,317.17h-14.46"/>',
       '    </svg>',
-      '  </div>',
+      '  </a>',
       '  <div class="office-name" id="officeName"><p>필트아키텍츠<br>건축사사무소</p></div>',
       '  <div class="vert"></div>',
       '  <div class="divider-top"></div>',
@@ -52,17 +42,18 @@
       '    <svg width="100%" height="100%" role="img" aria-label="ESSAYS AND DRAWINGS" xmlns="http://www.w3.org/2000/svg">',
       '      <defs><mask id="footer-text-cutout" x="0" y="0" width="100%" height="100%" style="mask-type:luminance;">',
       '        <rect width="100%" height="100%" fill="white"/>',
-      '        <text x="20" y="50%" dominant-baseline="central" fill="black" style="font-size:12px;font-weight:200;letter-spacing:.6px;">ESSAYS AND DRAWINGS</text>',
+      '        <text x="20" y="17.5" dominant-baseline="central" fill="black" style="font-size:12px;font-weight:200;letter-spacing:.6px;">ESSAYS AND DRAWINGS</text>',
       '      </mask></defs>',
       '      <rect width="100%" height="100%" fill="black" mask="url(#footer-text-cutout)"/>',
       '    </svg>',
+      '    <div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div>',
       '  </footer>',
       '</aside>'
     ].join('\n');
 
     const mobileMarkup = [
       '<button type="button" class="header-menu-btn" id="openMenuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenuPanel">',
-      '  <span class="btn-dot" aria-hidden="true"></span>',
+      '  <span class="menu-plus" aria-hidden="true"></span>',
       '</button>',
       '<aside class="mobile-menu-panel" id="mobileMenuPanel" aria-hidden="true" inert aria-label="FILT 사이트 메뉴">',
       '  <nav class="menu-middle" aria-label="주요 메뉴">',
@@ -70,7 +61,7 @@
       '    <a href="/office">OFFICE</a>',
       '    <a href="/news">NEWS</a>',
       '  </nav>',
-      '  <div class="menu-bottom"><a href="/000">ESSAY &amp; DRAWING</a></div>',
+      '  <div class="menu-bottom"><a href="/000">ESSAY &amp; DRAWING</a><div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div></div>',
       '</aside>'
     ].join('\n');
 
@@ -93,7 +84,12 @@
       '#filt-common-menu-v2 .panel-menu ul { margin:0; padding:0; list-style:none; }',
       '#filt-common-menu-v2 .panel-menu a { display:block; color:#000; font-size:var(--filt-size-menu, 12px); font-weight:var(--filt-weight-menu, 400); line-height:var(--filt-line-menu, 1.6); text-decoration:none !important; transition:all var(--filt-motion-hover, .2s) ease; }',
       '#filt-common-menu-v2 .panel-menu a:hover { color:var(--filt-key, #BD005E); font-weight:700; transform:translateX(3px); }',
-      '#filt-common-menu-v2 .panel-footer { position:absolute; bottom:0; left:0; width:100%; height:35px; padding:0; border-top:1px solid #000; background:transparent; }',
+      '#filt-common-menu-v2 .panel-footer { position:absolute; bottom:0; left:0; width:100%; height:87.5px; padding:0; border-top:1px solid #000; background:transparent; }',
+      '#filt-common-menu-v2 .filt-menu-contact { position:absolute; right:20px; bottom:12px; text-align:left; white-space:nowrap; }',
+      '#filt-common-menu-v2 .filt-menu-contact a { display:block; font-size:12px; font-weight:400; line-height:1.55; color:#fff; text-decoration:none; }',
+      '#filt-common-menu-v2 .filt-menu-contact a:hover, #filt-common-menu-v2 .filt-menu-contact a:focus-visible { text-decoration:underline; }',
+      '#filt-common-menu-v2 .side-panel:not(.open) .filt-menu-contact { visibility:hidden; }',
+      '@media (max-height:580px) { #filt-common-menu-v2 .side-panel { overflow-y:auto; scrollbar-width:none; } #filt-common-menu-v2 .panel-footer { top:493px; bottom:auto; } }',
       '#filt-common-menu-v2 .panel-footer svg { display:block; width:100%; height:100%; }',
       '#filt-common-menu-v2 .header-menu-btn, #filt-common-menu-v2 .mobile-menu-panel { display:none; }',
       (document.querySelector("[data-filt-works]") ? '@media (max-width: 1024px), (any-pointer: coarse) {' : (document.querySelector('[data-filt-project], .filt-project-mount, .filt-page[data-page="office"], .filt-page[data-page="news"]') ? '@media (max-width: 1024px), (any-pointer: coarse) {' : '@media (max-width:768px) {')),
@@ -104,18 +100,22 @@
       '  #filt-common-menu-v2 .side-panel { display:none; }',
       '  #filt-common-menu-v2 .filt-home-button.filt-home-button--mobile { z-index:999989 !important; }',
       '  #filt-common-menu-v2 .header-menu-btn { position:fixed; top:0; right:0; z-index:999992; display:flex; width:40px; height:40px; margin:0; padding:0; align-items:center; justify-content:center; border:0; background:transparent; cursor:pointer; appearance:none; -webkit-appearance:none; }',
-      '  #filt-common-menu-v2 .btn-dot { position:relative; display:block; width:12px; height:12px; flex:0 0 12px; border-radius:50%; background:#000; transition:background .18s ease; }',
-      '  #filt-common-menu-v2 .btn-dot::before, #filt-common-menu-v2 .btn-dot::after { content:""; position:absolute; left:50%; top:50%; width:17px; height:1px; background:#fff; opacity:0; transform:translate(-50%,-50%) rotate(0deg) scaleX(.4); transition:transform .28s ease, opacity .18s ease; }',
-      '  #filt-common-menu-v2 .header-menu-btn[aria-expanded="true"] .btn-dot { background:transparent; }',
-      '  #filt-common-menu-v2 .header-menu-btn[aria-expanded="true"] .btn-dot::before { opacity:1; transform:translate(-50%,-50%) rotate(45deg) scaleX(1); }',
-      '  #filt-common-menu-v2 .header-menu-btn[aria-expanded="true"] .btn-dot::after { opacity:1; transform:translate(-50%,-50%) rotate(-45deg) scaleX(1); }',
-      '  #filt-common-menu-v2 .mobile-menu-panel { position:fixed; inset:0; z-index:999991; display:flex; width:100%; height:100vh; height:100dvh; max-width:none; max-height:none; box-sizing:border-box; flex-direction:column; border:0; background:#000; color:#fff; visibility:hidden; pointer-events:none; clip-path:circle(6px at calc(100% - 20px) 20px); transition:clip-path .65s cubic-bezier(.65,0,.25,1), visibility 0s linear .65s; }',
+      '  #filt-common-menu-v2 .menu-plus { position:relative; width:20px; height:20px; color:#000; transition:transform .42s ease,color .15s .48s; }',
+      '  #filt-common-menu-v2 .menu-plus::before, #filt-common-menu-v2 .menu-plus::after { content:""; position:absolute; left:0; top:9px; width:20px; height:2px; background:currentColor; }',
+      '  #filt-common-menu-v2 .menu-plus::after { transform:rotate(90deg); }',
+      '  #filt-common-menu-v2 .header-menu-btn[aria-expanded="true"] .menu-plus { transform:rotate(45deg); color:#fff; transition-delay:0s; }',
+      '  #filt-common-menu-v2 .mobile-menu-panel { position:fixed; inset:0; z-index:999991; display:flex; width:100%; height:100vh; height:100dvh; max-width:none; max-height:none; flex-direction:column; border:0; background:#000; color:#fff; visibility:hidden; pointer-events:none; clip-path:circle(0px at calc(100% - 20px) 20px); transition:clip-path .65s cubic-bezier(.65,0,.25,1), visibility 0s linear .65s; }',
       '  #filt-common-menu-v2 .mobile-menu-panel.open { visibility:visible; pointer-events:auto; clip-path:circle(142% at calc(100% - 20px) 20px); transition:clip-path .65s cubic-bezier(.65,0,.25,1), visibility 0s; }',
-      '  #filt-common-menu-v2 .menu-middle { flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; margin-top:min(150px, 35dvh); padding:5px 20px; border-top:.5px solid #fff; border-bottom:.5px solid #fff; text-align:left; }',
-      '  #filt-common-menu-v2 .menu-middle a { display:block; color:#fff; font-size:var(--filt-size-menu-mobile, 1.2rem); font-weight:var(--filt-weight-menu, 400); line-height:calc(var(--filt-line-menu, 1.6) * 0.96875); text-decoration:none; transition:color var(--filt-motion-panel, .35s) ease; }',
-      '  #filt-common-menu-v2 .menu-middle a:hover { color:var(--filt-key, #BD005E); }',
-      '  #filt-common-menu-v2 .menu-bottom { flex:0 0 40px; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-end; padding:5px 20px; box-sizing:content-box; padding-bottom:calc(5px + env(safe-area-inset-bottom, 0px)); background:#000; text-align:right; }',
-      '  #filt-common-menu-v2 .menu-bottom a { color:#fff; font-size:1.2rem; font-weight:400; text-decoration:none; }',
+      '  #filt-common-menu-v2 .menu-middle { flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; align-items:center; margin-top:clamp(44px,16dvh,150px); padding:8px 20px; border-block:1px solid #fff; text-align:center; }',
+      '  #filt-common-menu-v2 .menu-middle a { flex:none; display:block; color:#fff; font-size:clamp(26px,calc(var(--filt-size-menu-mobile,12px) * 2.5),36px); font-weight:var(--filt-weight-menu,400); line-height:1.6; padding-inline:14px; text-decoration:none; transition:color .2s; }',
+      '  #filt-common-menu-v2 .menu-middle a:first-child { margin-top:auto; }',
+      '  #filt-common-menu-v2 .menu-middle a:last-child { margin-bottom:auto; }',
+      '  #filt-common-menu-v2 .menu-middle a:hover { color:var(--filt-key,#BD005E); }',
+      '  #filt-common-menu-v2 .menu-bottom { position:relative; flex:0 0 calc(100px + env(safe-area-inset-bottom,0px)); padding:10px 20px; background:#000; text-align:right; }',
+      '  #filt-common-menu-v2 .menu-bottom > a { color:#fff; font-size:12px; font-weight:400; text-decoration:none; }',
+      '  #filt-common-menu-v2 .menu-bottom .filt-menu-contact { bottom:calc(12px + env(safe-area-inset-bottom,0px)); }',
+      '  #filt-common-menu-v2 .menu-bottom .filt-menu-contact a { line-height:24px; }',
+      '  @media (max-height:400px) { #filt-common-menu-v2 .menu-middle { margin-top:42px; } #filt-common-menu-v2 .menu-middle a { font-size:26px; line-height:1.5; } }',
       '}',
       // HOME (window.FILT_MENU_MODE = 'home'): the panel stays open over the photos; no mobile menu.
       '#filt-common-menu-v2.is-home .side-panel { transition:none; cursor:default; }',
@@ -138,70 +138,69 @@
     const mobilePanel = root.querySelector('#mobileMenuPanel');
     const mobileButton = root.querySelector('#openMenuBtn');
 
-    const shapes = {
-      panel: [
-        'M28.2,265.02v54.66', 'M25.78,267.47h19.22', 'M18,289.07h6',
-        'M32.4,289.07h9.6', 'M42,289.07h9.6', 'M60,289.07h24',
-        'M55.8,289.07v30.6', 'M55.8,264.47v24.6', 'M72,293.27v26.4',
-        'M72,264.47v20.4', 'M42,293.27v26.4', 'M67.81,317.17h-14.46'
-      ],
-      logo: [
-        'M49.37-.25v270.82', 'M85.87,261.57h39', 'M-.13,289.07h69',
-        'M45,301.57h53.87', 'M93.37,327.57h27.5', 'M164.87,299.07h75.13',
-        'M93.37,314.57v75', 'M114.87,270.35v45.23', 'M149.87,382.37v27.63',
-        'M209.87,296.57v42', 'M68.87,258.57v33', 'M239.87,355.57h-125'
-      ]
+    const initialPaths = Array.from(paths, path => path.getAttribute('d'));
+    const HOME_LOGO_OPEN = [
+      [49.37, -0.25, 49.37, 270.57], [85.87, 261.57, 124.87, 261.57],
+      [-0.13, 289.07, 68.87, 289.07], [45, 301.57, 98.87, 301.57],
+      [93.37, 327.57, 120.87, 327.57], [164.87, 299.07, 240, 299.07],
+      [93.37, 314.57, 93.37, 389.57], [114.87, 270.35, 114.87, 315.58],
+      [149.87, 382.37, 149.87, 410], [209.87, 296.57, 209.87, 338.57],
+      [68.87, 258.57, 68.87, 291.57], [239.87, 355.57, 114.87, 355.57],
+    ];
+    const cubicInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    // GSAP ease names (logo.ease) without GSAP: powerN / quad.. / sine / expo / circ, .in .out .inOut.
+    const gsapEase = (name) => {
+      const [kind, mode = "out"] = String(name || "").trim().split(".");
+      const powers = { power0: 1, linear: 1, none: 1, power1: 2, quad: 2, power2: 3, cubic: 3, power3: 4, quart: 4, power4: 5, quint: 5, strong: 5 };
+      let easeIn;
+      if (powers[kind]) easeIn = (t) => Math.pow(t, powers[kind]);
+      else if (kind === "sine") easeIn = (t) => 1 - Math.cos((t * Math.PI) / 2);
+      else if (kind === "expo") easeIn = (t) => (t === 0 ? 0 : Math.pow(2, 10 * (t - 1)));
+      else if (kind === "circ") easeIn = (t) => 1 - Math.sqrt(1 - t * t);
+      else return cubicInOut;
+      if (mode === "in") return easeIn;
+      if (mode === "inOut") return (t) => (t < 0.5 ? easeIn(t * 2) / 2 : 1 - easeIn((1 - t) * 2) / 2);
+      return (t) => 1 - easeIn(1 - t);
     };
-
-    let currentStage = 'panel';
+    const designValue = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    // A CSS time ("0.8s" / "800ms") in milliseconds.
+    const designMs = (name, fallback) => {
+      const value = designValue(name);
+      const number = parseFloat(value);
+      if (!value || !Number.isFinite(number)) return fallback;
+      return /ms$/.test(value) ? number : number * 1000;
+    };
+    const parseSegment = (d) => {
+      const values = d.match(/-?\d*\.?\d+/g).map(Number);
+      const command = d.match(/[hHvVlL]/)[0];
+      const [x, y, a, b] = values;
+      if (command === "h") return [x, y, x + a, y];
+      if (command === "v") return [x, y, x, y + a];
+      if (command === "H") return [x, y, a, y];
+      if (command === "V") return [x, y, x, a];
+      return [x, y, a, b];
+    };
+    const segments = initialPaths.map(parseSegment);
+    const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let returning = false;
+    let logoFrame;
+    function resetLogo() {
+      cancelAnimationFrame(logoFrame);
+      returning = false;
+      paths.forEach((path, i) => path.setAttribute('d', initialPaths[i]));
+    }
+    window.addEventListener('pagehide', resetLogo);
     const homeMode = window.FILT_MENU_MODE === 'home';
     let panelOpen = homeMode;
     if (homeMode) {
       root.classList.add('is-home');
       panel.classList.add('open');
     }
-    let morphPromise;
-
-    function ensureMorphPlugin() {
-      if (window.gsap && window.MorphSVGPlugin) {
-        window.gsap.registerPlugin(window.MorphSVGPlugin);
-        return Promise.resolve(true);
-      }
-      if (!morphPromise) {
-        morphPromise = (async () => {
-          try {
-            if (!window.gsap) await loadScript('https://unpkg.com/gsap@3/dist/gsap.min.js');
-            if (!window.MorphSVGPlugin) await loadScript('https://assets.codepen.io/16327/MorphSVGPlugin3.min.js');
-            if (!window.gsap || !window.MorphSVGPlugin) return false;
-            window.gsap.registerPlugin(window.MorphSVGPlugin);
-            return true;
-          } catch (error) {
-            return false;
-          }
-        })();
-      }
-      return morphPromise;
-    }
-
-    async function morphTo(targetStage) {
-      if (!await ensureMorphPlugin()) return;
-      // Morph timing from the design system (design.js sets --filt-logo-morph and --filt-logo-ease).
-      const designVars = getComputedStyle(document.documentElement);
-      const morphDuration = parseFloat(designVars.getPropertyValue('--filt-logo-morph')) || .8;
-      const morphEase = designVars.getPropertyValue('--filt-logo-ease').trim() || 'power2.inOut';
-      const timeline = window.gsap.timeline({ defaults: { duration:morphDuration, ease:morphEase } });
-      const newPaths = shapes[targetStage];
-      paths.forEach((path, index) => {
-        timeline.to(path, { morphSVG:{ shape:newPaths[index], map:'position' } }, 0);
-      });
-      currentStage = targetStage;
-    }
-
     function toggleDesktopPanel() {
-      if (homeMode) return;
+      if (homeMode || returning) return;
       panelOpen = !panelOpen;
       panel.classList.toggle('open', panelOpen);
-      morphTo('panel');
+      logoBtn.tabIndex = panelOpen ? 0 : -1;
     }
 
     vert.addEventListener('click', event => {
@@ -212,10 +211,29 @@
       if (event.target.closest('a') || event.target.closest('#logoBtn') || event.target.closest('.vert')) return;
       toggleDesktopPanel();
     });
+    logoBtn.tabIndex = panelOpen ? 0 : -1;
     logoBtn.addEventListener('click', event => {
-      event.stopPropagation();
-      if (!panelOpen) return;
-      morphTo(currentStage === 'panel' ? 'logo' : 'panel');
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!panelOpen) { toggleDesktopPanel(); return; }
+      if (returning) return;
+      returning = true;
+      const duration = reduced() ? 0 : designMs('--filt-logo-morph', 800);
+      const ease = gsapEase(designValue('--filt-logo-ease') || 'power2.inOut');
+      const start = performance.now();
+      const tick = now => {
+        const t = duration > 0 ? Math.min(1, Math.max(0, (now - start) / duration)) : 1;
+        paths.forEach((path, i) => {
+          const v = segments[i].map((value, j) => value + (HOME_LOGO_OPEN[i][j] - value) * ease(t));
+          path.setAttribute('d', 'M' + v[0] + ',' + v[1] + 'L' + v[2] + ',' + v[3]);
+        });
+        if (t < 1) logoFrame = requestAnimationFrame(tick);
+        else {
+          location.assign(logoBtn.href);
+          setTimeout(resetLogo, 1000);
+        }
+      };
+      logoFrame = requestAnimationFrame(tick);
     });
 
     const scrollLock = [];
@@ -243,11 +261,39 @@
         }
       }
     }
-    mobileButton.addEventListener('click', () => setMobileMenu(!mobilePanel.classList.contains('open')));
-    const closeMobileMenu = () => setMobileMenu(false);
-    mobilePanel.addEventListener('click', event => {
-      if (event.target.closest('a')) closeMobileMenu();
+    let pending = null;
+    function cancelPending() {
+      if (!pending) return;
+      clearTimeout(pending.timer);
+      pending = null;
+    }
+    function navigate() {
+      if (!pending) return;
+      const href = pending.href;
+      cancelPending();
+      location.assign(href);
+    }
+    mobileButton.addEventListener('click', () => {
+      cancelPending();
+      setMobileMenu(!mobilePanel.classList.contains('open'));
     });
+    const closeMobileMenu = () => setMobileMenu(false);
+    mobilePanel.addEventListener('transitionend', event => {
+      if (event.target === mobilePanel && event.propertyName === 'clip-path' &&
+          !mobilePanel.classList.contains('open')) navigate();
+    });
+    mobilePanel.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download') ||
+          !/^https?:$/.test(link.protocol)) return;
+      event.preventDefault();
+      if (pending) return;
+      pending = { href:link.href, timer:setTimeout(navigate, 760) };
+      closeMobileMenu();
+      if (reduced()) navigate();
+    });
+    window.addEventListener('pagehide', cancelPending);
     window.addEventListener('resize', () => {
       if (!mobileButton.getClientRects().length) closeMobileMenu();
     });
@@ -271,7 +317,6 @@
       }
     });
 
-    ensureMorphPlugin();
   }
 
   if (document.readyState === 'loading' && !document.body) {
