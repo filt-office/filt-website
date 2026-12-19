@@ -22,7 +22,7 @@
   },
   "type": {
     "family": "'Suit', 'Pretendard Variable', 'Noto Sans KR', sans-serif",
-    "weight": 300,
+    "weight": 400,
     "scale": [
       {
         "id": "body",
@@ -37,7 +37,7 @@
         "name": "캡션",
         "pc": 12,
         "mobile": 12,
-        "weight": 300,
+        "weight": 400,
         "line": 1.25
       },
       {
@@ -61,7 +61,7 @@
         "name": "목록",
         "pc": 12,
         "mobile": 12,
-        "weight": 300,
+        "weight": 400,
         "line": 1.6
       },
       {
