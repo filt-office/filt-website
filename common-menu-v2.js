@@ -14,7 +14,7 @@
     const sidebarMarkup = [
       '  <!-- ✅ 사이드메뉴 -->',
       '<aside class="side-panel" id="panel">',
-      '  <a class="logo-btn" id="logoBtn" href="/home" aria-label="홈으로 이동">',
+      '  <a class="logo-btn" id="logoBtn" href="/" aria-label="홈으로 이동">',
       '    <svg viewBox="0 0 240 410" xmlns="http://www.w3.org/2000/svg">',
       '      <path id="f-2" class="cls-1" d="M28.2,265.02v54.66"/>',
       '      <path id="f-1" class="cls-1" d="M25.78,267.47h19.22"/>',
