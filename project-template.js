@@ -144,6 +144,12 @@
   }
   const createOverview = (overview) => {
     const updates = [];
+    let inPyeong = false;
+    const areaDisplays = new Map();
+    const toggleAreas = () => {
+      inPyeong = !inPyeong;
+      areaDisplays.forEach(show => show(inPyeong));
+    };
     const wrapper = document.createElement("div");
     wrapper.className = "fixed-table";
     const table = document.createElement("table");
@@ -192,8 +198,9 @@
               : (inPyeong ? "Show in m²" : "Show in py");
             value.setAttribute("aria-label", label + " " + value.textContent + " · " + value.title);
           };
-          showArea(false);
-          value.addEventListener("click", () => showArea(value.dataset.areaUnit === "m2"));
+          areaDisplays.set(box, showArea);
+          showArea(inPyeong);
+          value.addEventListener("click", toggleAreas);
         }
         box.replaceChildren(createLines("div", label, "field-label"), value);
       });

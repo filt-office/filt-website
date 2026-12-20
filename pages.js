@@ -649,10 +649,6 @@
     home.start();
   };
 
-  const savedLanguage = () => {
-    try { return localStorage.getItem("filt-language") === "en" ? "en" : "ko"; }
-    catch { return "ko"; }
-  };
   const languageControls = (desktop, mobile, initial, onChange) => {
     let current = initial;
     const choices = [];
@@ -663,7 +659,6 @@
     const select = lang => {
       if (current === lang) return;
       current = lang;
-      try { localStorage.setItem("filt-language", lang); } catch {}
       paint();
       onChange(lang);
     };
@@ -674,15 +669,15 @@
         button.type = "button";
         button.lang = lang;
         button.setAttribute("aria-label", lang === "ko" ? "한국어" : "English");
-        button.addEventListener("click", () => select(lang));
         choices.push(button);
         if (lang === "en") group.append(" / ");
         group.append(button);
       }
+      group.addEventListener("click", () => select(current === "ko" ? "en" : "ko"));
       parent.append(group);
     }
     paint();
-    window.addEventListener("pageshow", event => { if (event.persisted) select(savedLanguage()); });
+    window.addEventListener("pageshow", event => { if (event.persisted) select(initial); });
     return () => select(current === "ko" ? "en" : "ko");
   };
 
@@ -695,7 +690,7 @@
 
     // PC
     const copy = { ko: data.introduction || "", en: data.introductionEn || "" };
-    let language = savedLanguage();
+    let language = copy.ko.trim() ? "ko" : "en";
     const bilingual = Boolean(copy.ko.trim() && copy.en.trim());
     const intros = [];
     const paintIntro = (node) => {
@@ -741,8 +736,9 @@
       if (data.inquiry || data.inquiryEn) {
         const note = el("div", "inquiry-note");
         const message = el("p");
-        note.append(el("strong", "", "Project Inquiries"), message);
-        inquiries.push(message);
+        const heading = el("strong");
+        note.append(heading, message);
+        inquiries.push({ heading, message });
         parent.append(note);
       }
       contact.forEach(entry => {
@@ -872,7 +868,8 @@
     const updateLanguage = lang => {
       language = lang;
       intros.forEach(paintIntro);
-      inquiries.forEach(message => {
+      inquiries.forEach(({ heading, message }) => {
+        heading.textContent = lang === "ko" ? "프로젝트 문의" : "Project Inquiries";
         message.textContent = (lang === "en" && data.inquiryEn) || data.inquiry || data.inquiryEn;
       });
     };
@@ -888,7 +885,8 @@
   const renderNews = (data) => {
     const news = data.news || [];
     const recruit = data.recruit || [];
-    let english = savedLanguage() === "en";
+    mount.style.minHeight = "100dvh";
+    let english = false;
     const updates = [];
     const localized = (entry, key) => {
       const original = entry[key] ?? "";
