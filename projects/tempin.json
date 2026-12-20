@@ -187,7 +187,7 @@
       },
       {
         "label": "LOCATION",
-        "value": "SEOUL, \nSOUTH KOREA",
+        "value": "SEOUL, KOREA",
         "labelKo": "위치",
         "valueKo": "서울시, 관악구"
       },
@@ -199,7 +199,7 @@
       },
       {
         "label": "NUMBER OF FLOORS",
-        "value": "B1F|4F",
+        "value": "B1F / 4F",
         "labelKo": "규모",
         "valueKo": "지하1층 / 지상4층"
       },
