@@ -680,6 +680,8 @@
 
   // Lets the mobile layout span the full viewport whatever padding the host page puts around the mount.
   const updateBleed = () => {
+    // Keep mobile overview rules at a single device pixel, including on 3x displays.
+    mount.style.setProperty("--mobile-rule-scale", String(1 / Math.max(1, window.devicePixelRatio || 1)));
     // Remove the margin currently applied (only set inside the mobile media query) to get the host offset.
     const appliedMargin = parseFloat(getComputedStyle(mount).marginLeft) || 0;
     const naturalLeft = mount.getBoundingClientRect().left - appliedMargin;

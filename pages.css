@@ -733,6 +733,7 @@ body.menu-open .filt-page .info-desktop .left {
 .filt-page .filt-lang button:is(:hover,:focus-visible),
 .filt-page .contact-content a:is(:hover,:focus-visible) { color:var(--filt-key,#BD005E); }
 .filt-page .inquiry-note { margin:10px 20px 14px; font-size:var(--filt-size-list,12px); line-height:1.65; }
+.filt-page .inquiry-note .contact-company { padding: 12px 0; text-align: left; }
 .filt-page .inquiry-note strong { font-weight:500; }
 .filt-page .inquiry-note p { margin:3px 0 0; }
 .filt-page .sec.contact .item, .filt-page .sec.contact .item a,

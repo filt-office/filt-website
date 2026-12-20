@@ -737,8 +737,9 @@
         const note = el("div", "inquiry-note");
         const message = el("p");
         const heading = el("strong");
-        note.append(heading, message);
-        inquiries.push({ heading, message });
+        const company = el("div", "contact-company");
+        note.append(company, heading, message);
+        inquiries.push({ company, heading, message });
         parent.append(note);
       }
       contact.forEach(entry => {
@@ -868,7 +869,9 @@
     const updateLanguage = lang => {
       language = lang;
       intros.forEach(paintIntro);
-      inquiries.forEach(({ heading, message }) => {
+      inquiries.forEach(({ company, heading, message }) => {
+        company.textContent = lang === "ko" ? "(주)필트아키텍츠건축사사무소" : "FILT Architects. Co., Ltd.";
+        company.lang = lang;
         heading.textContent = lang === "ko" ? "프로젝트 문의" : "Project Inquiries";
         message.textContent = (lang === "en" && data.inquiryEn) || data.inquiry || data.inquiryEn;
       });

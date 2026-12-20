@@ -401,13 +401,13 @@
 .filt-project-mount .fixed-table table::after {
   inset: 0 auto 0 50%;
   width: 1px;
-  transform: scaleX(.5);
+  transform: scaleX(var(--overview-rule-scale, .5));
 }
 .filt-project-mount .fixed-table tr:not(:last-child) > td::after {
   inset: auto 0 0;
   height: 1px;
   transform-origin: bottom left;
-  transform: scaleY(.5);
+  transform: scaleY(var(--overview-rule-scale, .5));
 }
 
 /* 프로젝트 타이틀 셀 (2행 높이) */
@@ -634,7 +634,28 @@ body.filt-menu-open .filt-project-mount .img-section {
     max-height: none;
     height: auto !important;
     overflow: visible !important;
-    border-block: 0.5px solid #000 !important;
+    --overview-rule-scale: var(--mobile-rule-scale, .5);
+    border: 0 !important;
+  }
+
+  .filt-project-mount .fixed-table::before,
+  .filt-project-mount .fixed-table::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #000;
+    pointer-events: none;
+    transform: scaleY(var(--overview-rule-scale));
+  }
+  .filt-project-mount .fixed-table::before {
+    top: 0;
+    transform-origin: top left;
+  }
+  .filt-project-mount .fixed-table::after {
+    bottom: 0;
+    transform-origin: bottom left;
   }
 
   .filt-project-mount .fixed-table table {
