@@ -7,91 +7,117 @@
       "position": "center center",
       "alt": "Yaein Church Renovation",
       "title": "Yaein Church Renovation",
-      "titleKo": "예인교회 본당 리노베이션"
+      "titleKo": "예인교회 본당 리노베이션",
+      "menuColor": "white",
+      "projectId": "yaein-church-renovation"
     },
     {
       "src": "assets/pages/PC/261001--19-2.jpg",
       "position": "center center",
       "alt": "Yaein Church Renovation",
       "title": "Yaein Church Renovation",
-      "titleKo": "예인교회 본당 리노베이션"
+      "titleKo": "예인교회 본당 리노베이션",
+      "menuColor": "white",
+      "projectId": "yaein-church-renovation"
     },
     {
       "src": "assets/pages/PC/261001--22-2.jpg",
       "position": "center center",
       "alt": "Yaein Church Renovation",
       "title": "Yaein Church Renovation",
-      "titleKo": "예인교회 본당 리노베이션"
+      "titleKo": "예인교회 본당 리노베이션",
+      "menuColor": "white",
+      "projectId": "yaein-church-renovation"
     },
     {
       "src": "assets/pages/PC/251126--3.jpg",
       "position": "center bottom",
       "title": "Tempin Office",
       "titleKo": "템프인 오피스",
-      "alt": "Tempin Project"
+      "alt": "Tempin Project",
+      "menuColor": "black",
+      "projectId": "tempin"
     },
     {
       "src": "assets/pages/PC/251126--5.jpg",
       "position": "center center",
       "title": "Tempin Office",
       "titleKo": "템프인 오피스",
-      "alt": "Tempin Project"
+      "alt": "Tempin Project",
+      "menuColor": "white",
+      "projectId": "tempin"
     },
     {
       "src": "assets/pages/PC/251126--9.jpg",
       "position": "center center",
       "title": "Tempin Office",
       "titleKo": "템프인 오피스",
-      "alt": "Tempin Project"
+      "alt": "Tempin Project",
+      "menuColor": "white",
+      "projectId": "tempin"
     },
     {
       "src": "assets/pages/PC/251126--11.jpg",
       "position": "center center",
       "title": "Tempin Office",
       "titleKo": "템프인 오피스",
-      "alt": "Tempin Project"
+      "alt": "Tempin Project",
+      "menuColor": "white",
+      "projectId": "tempin"
     },
     {
       "src": "assets/pages/PC/2509_filt_healing-center_jpeg_fin-20.jpg",
       "position": "center bottom",
       "title": "Yaein Church Healing Center",
       "titleKo": "예인교회 힐링센터",
-      "alt": "Yaein Church Healing Center"
+      "alt": "Yaein Church Healing Center",
+      "menuColor": "white",
+      "projectId": "yaein-healing-center"
     },
     {
       "src": "assets/pages/PC/2509_filt_healing-center_jpeg_fin-18_8000px.jpg",
       "position": "center center",
       "title": "Yaein Church Healing Center",
       "titleKo": "예인교회 힐링센터",
-      "alt": "Yaein Church Healing Center"
+      "alt": "Yaein Church Healing Center",
+      "menuColor": "white",
+      "projectId": "yaein-healing-center"
     },
     {
       "src": "assets/pages/PC/05-1_.jpg",
       "position": "center center",
       "title": "Sejong-no Church Annex",
       "titleKo": "세종로 성당 신관",
-      "alt": "Sejong-no Church Annex"
+      "alt": "Sejong-no Church Annex",
+      "menuColor": "black",
+      "projectId": "sejongno-church-annex"
     },
     {
       "src": "assets/pages/PC/06.jpg",
       "position": "center center",
       "title": "Sejong-no Church Annex",
       "titleKo": "세종로 성당 신관",
-      "alt": "Sejong-no Church Annex"
+      "alt": "Sejong-no Church Annex",
+      "menuColor": "white",
+      "projectId": "sejongno-church-annex"
     },
     {
       "src": "assets/pages/PC/07-1.jpg",
       "position": "center bottom",
       "title": "Sejong-no Church Annex",
       "titleKo": "세종로 성당 신관",
-      "alt": "Sejong-no Church Annex"
+      "alt": "Sejong-no Church Annex",
+      "menuColor": "black",
+      "projectId": "sejongno-church-annex"
     },
     {
       "src": "assets/pages/PC/img_1548_edit_low_color_fakixj.jpg",
       "position": "center center",
       "title": "Adamo Studio",
       "titleKo": "아다모 스튜디오",
-      "alt": "Adamo Studio"
+      "alt": "Adamo Studio",
+      "menuColor": "black",
+      "projectId": "adamo-studio"
     }
   ]
 }

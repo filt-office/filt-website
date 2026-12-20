@@ -106,7 +106,37 @@
     const key = String(value ?? "").trim().replace(/\s+/g, " ").toUpperCase();
     return koTerms[key] || (/^\d+F$/.test(key) ? "지상 " + key.slice(0,-1) + "층" : value);
   };
-  const languages = { overview: false, description: false };
+  const savedLanguage = () => {
+    try { return localStorage.getItem("filt-language") === "en" ? "en" : "ko"; }
+    catch { return "ko"; }
+  };
+  const languages = { overview: savedLanguage() === "ko", description: savedLanguage() === "en" };
+  const buttons = [];
+  function selectLanguage(lang) {
+    languages.overview = lang === "ko";
+    languages.description = lang === "en";
+    try { localStorage.setItem("filt-language", lang); } catch {}
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.lang === lang)));
+    Object.values(renderers).flat().forEach(fn => fn());
+  }
+  window.addEventListener("pageshow", event => { if (event.persisted) selectLanguage(savedLanguage()); });
+  function languagePicker() {
+    const picker = document.createElement("div");
+    picker.className = "project-lang";
+    for (const lang of ["ko", "en"]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.lang = lang;
+      button.textContent = lang.toUpperCase();
+      button.setAttribute("aria-label", lang === "ko" ? "한국어" : "English");
+      button.setAttribute("aria-pressed", String(lang === savedLanguage()));
+      button.addEventListener("click", () => selectLanguage(lang));
+      buttons.push(button);
+      if (lang === "en") picker.append(" / ");
+      picker.append(button);
+    }
+    return picker;
+  }
   const renderers = { overview: [], description: [] };
   function bindLanguage(node, group, draw) {
     const paint = () => {
@@ -123,13 +153,12 @@
     node.setAttribute("aria-keyshortcuts", "Enter Space");
     node.style.cursor = "pointer";
     function toggle() {
-      languages[group] = !languages[group];
-      renderers[group].forEach(fn => fn());
+      selectLanguage(node.lang === "ko" ? "en" : "ko");
       if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
         node.animate?.([{ opacity: .65 }, { opacity: 1 }], { duration: 180 });
     }
     node.addEventListener("click", event => {
-      if (event.target.closest("a, button, input, img, video, select, textarea")) return;
+      if (event.target.closest("a, button, input, img, video, select, textarea, .project-lang")) return;
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed && node.contains(sel.anchorNode)) return;
       toggle();
@@ -593,6 +622,7 @@
     const toolbar = document.createElement("header");
     toolbar.className = "view-toolbar";
     toolbar.innerHTML = '<div class="view-btns"><a class="integrated-view-btn" href="/works_list" aria-label="Back to works list"><svg class="icon-back" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"></polyline></svg><svg class="icon-list" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><line y1="0.5" x2="18" y2="0.5" stroke="#000" stroke-width="2"/><line y1="6.17" x2="18" y2="6.17" stroke="#000" stroke-width="4"/><line y1="11.83" x2="18" y2="11.83" stroke="#000" stroke-width="2"/><line y1="17.5" x2="18" y2="17.5" stroke="#000" stroke-width="2"/></svg></a></div>';
+    toolbar.append(languagePicker());
     return toolbar;
   };
 
@@ -620,6 +650,7 @@
 
     const overview = createOverview(project.overview);
     if (includeToolbar) sideSection.append(createToolbar());
+    if (!includeToolbar) overview.append(languagePicker());
     sideSection.append(overview, text);
     return { sideSection, overview };
   };
