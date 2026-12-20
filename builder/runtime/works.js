@@ -195,11 +195,21 @@
       if (img.complete) setRatio();
       thumbBox.append(img);
       const title = el("h6", "works-title");
+      let names = title;
+      if (view === "list") {
+        const year = el("span", "works-year");
+        const date = String(work.year ?? "").trim();
+        const period = date.match(/^(\d{4})\s*[-–—~]\s*(\d{4})?$/);
+        year.append(el("span", "", period ? period[1] + "-" : date));
+        if (period?.[2]) year.append(el("span", "", period[2]));
+        names = el("span", "works-names");
+        title.append(year, names);
+      }
       for (const [lang, name] of [["ko", work.nameKo], ["en", work.nameEn]]) {
         if (!name?.trim()) continue;
         const label = el("span", "", name.trim());
         label.lang = lang;
-        title.append(label);
+        names.append(label);
       }
       item.append(thumbBox, title);
       linkTo(item, work);

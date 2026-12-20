@@ -422,5 +422,22 @@ body.menu-open .filt-works .left {
   .filt-works .works-thumb img.is-portrait { width: 40%; max-height: none; }
 }
 
-.filt-works .works-title > span { display:block; word-break:keep-all; overflow-wrap:anywhere; }
-.filt-works .works-title > span + span { font-size:.88em; color:#555; margin-top:2px; }
+.filt-works .works-title span { display:block; word-break:keep-all; overflow-wrap:anywhere; }
+.filt-works .works-title span[lang] + span[lang] { font-size:.88em; color:#555; margin-top:2px; }
+
+.filt-works[data-view="list"] .works-title {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  margin: 0;
+  text-align: left;
+}
+.filt-works .works-title > .works-year,
+.filt-works .works-title > .works-names {
+  padding: var(--m-title-gap) 8px 0;
+}
+.filt-works .works-year {
+  border-right: 0.7px solid #000;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.filt-works .works-year > span + span { margin-top: 2px; }
