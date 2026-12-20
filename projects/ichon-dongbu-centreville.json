@@ -7,7 +7,7 @@
     "fields": [
       {
         "label": "STATUS",
-        "value": "Built",
+        "value": "BUILT",
         "labelKo": "상태",
         "valueKo": "준공"
       },
@@ -19,19 +19,19 @@
       },
       {
         "label": "LOCATION",
-        "value": "Seoul, Korea",
+        "value": "SEOUL, KOREA",
         "labelKo": "위치",
         "valueKo": "서울시, 용산구"
       },
       {
         "label": "PROGRAM",
-        "value": "Residential",
+        "value": "RESIDENTIAL",
         "labelKo": "용도",
         "valueKo": "공동주택"
       },
       {
         "label": "PROJECT TYPE",
-        "value": "Interior",
+        "value": "INTERIOR",
         "labelKo": "프로젝트 유형",
         "valueKo": "인테리어"
       },
@@ -43,13 +43,13 @@
       },
       {
         "label": "CLIENT",
-        "value": "Private",
+        "value": "PRIVATE",
         "labelKo": "클라이언트",
         "valueKo": "개인"
       },
       {
         "label": "PHOTOGRAPHER",
-        "value": "Yong Joon Choi",
+        "value": "YONG JOON CHOI",
         "labelKo": "사진",
         "valueKo": "최용준"
       }
