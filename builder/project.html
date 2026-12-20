@@ -1353,7 +1353,7 @@
       render();
       sortable(list, fields, () => { render(); markDirty(); });
       return section("개요표", null, [
-        languageBar(["ENG","KOR"], () => tableKo, ko => { tableKo = ko; render(); }, "한글 빈칸은 회색 예시대로 표시됩니다. 면적은 공용이며 영문은 ㎡, 한글은 평으로 표시됩니다."),
+        languageBar(["ENG","KOR"], () => tableKo, ko => { tableKo = ko; render(); }, "한글 빈칸은 회색 예시대로 표시됩니다. 면적은 ㎡로 표시됩니다. 상세페이지에서 면적 숫자를 누르면 한글은 평, 영문은 py로 전환됩니다."),
         h("div", { class: "sheet" }, list),
         FiltAdd.line("개요 항목 추가", () => { fields.push({ label: "", value: "" }); render(); markDirty(); }),
       ]);

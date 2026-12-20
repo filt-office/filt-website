@@ -434,7 +434,18 @@
   display: none;
 }
 
-.filt-project-mount #buildingareaCell, .filt-project-mount #totalAreaCell {
+.filt-project-mount .fixed-table button.field-value {
+  justify-self: end;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
   cursor: pointer;
   user-select: none;
 }

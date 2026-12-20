@@ -137,33 +137,10 @@
     const paint = () => {
       const ko = language === "ko";
       draw(group === "overview" ? ko : !ko);
-      node.lang = ko ? "ko" : "en";
-      node.title = ko ? "Switch to English" : "한국어로 보기";
-      node.setAttribute("aria-label", (group === "overview" ? "Project information · " : "프로젝트 설명 · ") + node.title);
+      node.lang = language;
     };
     renderers[group].push(paint);
     paint();
-    node.tabIndex = 0;
-    node.setAttribute("role", "group");
-    node.setAttribute("aria-keyshortcuts", "Enter Space");
-    node.style.cursor = "pointer";
-    function toggle() {
-      selectLanguage(node.lang === "ko" ? "en" : "ko");
-      if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
-        node.animate?.([{ opacity: .65 }, { opacity: 1 }], { duration: 180 });
-    }
-    node.addEventListener("click", event => {
-      if (event.target.closest("a, button, input, img, video, select, textarea, .project-lang")) return;
-      const sel = window.getSelection();
-      if (sel && !sel.isCollapsed && node.contains(sel.anchorNode)) return;
-      toggle();
-    });
-    node.addEventListener("keydown", event => {
-      if (event.target === node && !event.repeat && ["Enter"," "].includes(event.key)) {
-        event.preventDefault();
-        toggle();
-      }
-    });
   }
   const createOverview = (overview) => {
     const updates = [];
@@ -200,15 +177,23 @@
         const label = ko ? korean(field.label, field.labelKo) : field.label;
         const area = Number(field.areaM2);
         const measured = field.areaM2 != null && field.areaM2 !== "" && Number.isFinite(area);
-        const content = measured
-          ? (ko ? (area * 0.3025).toFixed(2) + "평" : area.toFixed(2) + "㎡")
-          : (ko ? korean(field.value, field.valueKo) : field.value);
-        const value = createLines("div", content, "field-value");
+        const value = measured
+          ? createLines("button", "", "field-value")
+          : createLines("div", ko ? korean(field.value, field.valueKo) : field.value, "field-value");
         if (measured) {
+          value.type = "button";
           value.dataset.areaM2 = String(area);
-          value.dataset.areaUnit = ko ? "py" : "m2";
-          value.style.textDecoration = "underline dotted";
-          value.style.textUnderlineOffset = "3px";
+          const showArea = inPyeong => {
+            value.dataset.areaUnit = inPyeong ? "py" : "m2";
+            value.textContent = inPyeong
+              ? (area * 0.3025).toFixed(2) + (ko ? "평" : " py")
+              : area.toFixed(2) + "㎡";
+            value.title = ko ? (inPyeong ? "㎡로 보기" : "평으로 보기")
+              : (inPyeong ? "Show in m²" : "Show in py");
+            value.setAttribute("aria-label", label + " " + value.textContent + " · " + value.title);
+          };
+          showArea(false);
+          value.addEventListener("click", () => showArea(value.dataset.areaUnit === "m2"));
         }
         box.replaceChildren(createLines("div", label, "field-label"), value);
       });
