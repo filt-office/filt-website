@@ -1,0 +1,168 @@
+{
+  "id": "adamo-studio",
+  "title": "ADAMO STUDIO | 아다모 스튜디오",
+  "overview": {
+    "titleEn": "ADAMO STUDIO",
+    "subtitle": "아다모 스튜디오",
+    "fields": [
+      {
+        "label": "STATUS",
+        "value": "Built",
+        "labelKo": "상태",
+        "valueKo": "준공"
+      },
+      {
+        "label": "YEAR",
+        "value": "2025",
+        "labelKo": "연도",
+        "valueKo": "2025"
+      },
+      {
+        "label": "LOCATION",
+        "value": "Seoul, Korea",
+        "labelKo": "위치",
+        "valueKo": "서울시, 성동구"
+      },
+      {
+        "label": "PROGRAM",
+        "value": "Retail",
+        "labelKo": "용도",
+        "valueKo": "제2종근린생활시설 / 소매점"
+      },
+      {
+        "label": "PROJECT TYPE",
+        "value": "Interior",
+        "labelKo": "프로젝트 유형",
+        "valueKo": "인테리어"
+      },
+      {
+        "label": "TOTAL FLOOR AREA",
+        "value": "79.71㎡",
+        "labelKo": "연면적",
+        "areaM2": 79.71
+      },
+      {
+        "label": "CLIENT",
+        "value": "Adamo Studio",
+        "labelKo": "클라이언트",
+        "valueKo": "아다모 스튜디오"
+      }
+    ]
+  },
+  "descriptionHtml": "<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/adamo-studio/PC/251225-working-space.jpg\" alt=\"&lt;아다모 스튜디오 작업공간&gt;\">\n  <figcaption class=\"side-caption\">&lt;아다모 스튜디오 작업공간&gt;</figcaption>\n</figure>\n",
+  "gallery": [
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "01 ADAMO STUDIO",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/adamo-studio/PC/img_1548_edit.jpg",
+      "mob": "assets/adamo-studio/MOB/img_1548_edit.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "02 ADAMO STUDIO",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/adamo-studio/PC/img_1613_edit.jpg.jpg",
+      "mob": "assets/adamo-studio/MOB/img_1613_edit.jpg.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "03 ADAMO STUDIO",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/adamo-studio/PC/img_1685_edit_fin.jpg",
+      "mob": "assets/adamo-studio/MOB/img_1685_edit_fin.jpg",
+      "hidePc": false,
+      "hideMob": false
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/adamo-studio/PC/img_1548_edit.jpg",
+      "class": "landscape",
+      "alt": "01 ADAMO STUDIO",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/adamo-studio/PC/img_1613_edit.jpg.jpg",
+      "class": "landscape",
+      "alt": "02 ADAMO STUDIO",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/adamo-studio/PC/img_1685_edit_fin.jpg",
+      "class": "landscape",
+      "alt": "03 ADAMO STUDIO",
+      "fit": "auto",
+      "rotation": 0
+    }
+  ],
+  "mobile": {
+    "images": [
+      {
+        "src": "assets/adamo-studio/MOB/img_1548_edit.jpg",
+        "class": "landscape",
+        "alt": "01 ADAMO STUDIO",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/adamo-studio/MOB/img_1613_edit.jpg.jpg",
+        "class": "landscape",
+        "alt": "02 ADAMO STUDIO",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/adamo-studio/MOB/img_1685_edit_fin.jpg",
+        "class": "landscape",
+        "alt": "03 ADAMO STUDIO",
+        "fit": "auto",
+        "rotation": 0
+      }
+    ],
+    "drawings": {
+      "coordinateSrc": "",
+      "scaleSrc": "",
+      "images": []
+    }
+  },
+  "description": [
+    {
+      "type": "image",
+      "src": "assets/adamo-studio/PC/251225-working-space.jpg",
+      "caption": "<아다모 스튜디오 작업공간>",
+      "captionEn": "<B.O.H of Adamo Studio>"
+    }
+  ],
+  "descriptionHtmlEn": "<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/adamo-studio/PC/251225-working-space.jpg\" alt=\"&lt;B.O.H of Adamo Studio&gt;\">\n  <figcaption class=\"side-caption\">&lt;B.O.H of Adamo Studio&gt;</figcaption>\n</figure>\n"
+}
