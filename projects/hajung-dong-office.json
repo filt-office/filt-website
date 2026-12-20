@@ -1,0 +1,315 @@
+{
+  "id": "hajung-dong-office",
+  "title": "HAJUNG-DONG OFFICE | 하중동 사무소",
+  "overview": {
+    "titleEn": "HAJUNG-DONG OFFICE",
+    "subtitle": "하중동 사무소",
+    "fields": [
+      {
+        "label": "STATUS",
+        "value": "BUILT",
+        "labelKo": "상태",
+        "valueKo": "준공"
+      },
+      {
+        "label": "YEAR",
+        "value": "2023",
+        "labelKo": "연도",
+        "valueKo": "2023"
+      },
+      {
+        "label": "LOCATION",
+        "value": "SEOUL, KOREA",
+        "labelKo": "위치",
+        "valueKo": "서울시, 마포구"
+      },
+      {
+        "label": "PROGRAM",
+        "value": "OFFICE",
+        "labelKo": "용도",
+        "valueKo": "제2근린생활시설 / 사무소"
+      },
+      {
+        "label": "PROJECT TYPE",
+        "value": "OFFICE",
+        "labelKo": "프로젝트 유형",
+        "valueKo": "인테리어"
+      },
+      {
+        "label": "TOTAL FLOOR AREA",
+        "value": "104.99㎡",
+        "areaM2": 104.99,
+        "labelKo": "연면적"
+      },
+      {
+        "label": "PHOTOGRAPHER",
+        "value": "KO SANG SOK",
+        "labelKo": "사진",
+        "valueKo": "고상석"
+      }
+    ]
+  },
+  "descriptionHtml": "",
+  "gallery": [
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "01 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_4.jpg",
+      "mob": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_24_.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "02 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_1.jpg",
+      "mob": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_1.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "03 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_10.jpg",
+      "mob": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_10.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "04 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_29.jpg",
+      "mob": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_29.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "05 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_73.jpg",
+      "mob": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_73.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "06 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_22.jpg",
+      "mob": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_22.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "07 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_31.jpg",
+      "mob": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_31.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "08 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_68.jpg",
+      "mob": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_68.jpg",
+      "hidePc": false,
+      "hideMob": false
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_4.jpg",
+      "class": "landscape",
+      "alt": "01 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_1.jpg",
+      "class": "landscape",
+      "alt": "02 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_10.jpg",
+      "class": "landscape",
+      "alt": "03 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_29.jpg",
+      "class": "landscape",
+      "alt": "04 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_73.jpg",
+      "class": "landscape",
+      "alt": "05 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_22.jpg",
+      "class": "landscape",
+      "alt": "06 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_31.jpg",
+      "class": "portrait",
+      "alt": "07 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/hajung-dong-office/PC/a-2307-02_-_231121_20231010_68.jpg",
+      "class": "landscape",
+      "alt": "08 HAJUNG-DONG OFFICE",
+      "fit": "auto",
+      "rotation": 0
+    }
+  ],
+  "mobile": {
+    "images": [
+      {
+        "src": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_24_.jpg",
+        "class": "landscape",
+        "alt": "01 HAJUNG-DONG OFFICE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_1.jpg",
+        "class": "landscape",
+        "alt": "02 HAJUNG-DONG OFFICE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_10.jpg",
+        "class": "landscape",
+        "alt": "03 HAJUNG-DONG OFFICE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_29.jpg",
+        "class": "landscape",
+        "alt": "04 HAJUNG-DONG OFFICE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_73.jpg",
+        "class": "landscape",
+        "alt": "05 HAJUNG-DONG OFFICE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_22.jpg",
+        "class": "landscape",
+        "alt": "06 HAJUNG-DONG OFFICE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_31.jpg",
+        "class": "portrait",
+        "alt": "07 HAJUNG-DONG OFFICE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/hajung-dong-office/MOB/a-2307-02_-_231121_20231010_68.jpg",
+        "class": "landscape",
+        "alt": "08 HAJUNG-DONG OFFICE",
+        "fit": "auto",
+        "rotation": 0
+      }
+    ],
+    "drawings": {
+      "coordinateSrc": "",
+      "scaleSrc": "",
+      "images": []
+    }
+  },
+  "description": []
+}

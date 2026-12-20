@@ -284,7 +284,8 @@
         "gallery": true,
         "mobile": true
       },
-      "galleryOrder": 13
+      "galleryOrder": 13,
+      "projectId": "hajung-dong-office"
     },
     {
       "id": "shinwon-miju-apt",
