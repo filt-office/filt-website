@@ -115,9 +115,16 @@
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.lang === lang)));
     Object.values(renderers).flat().forEach(fn => fn());
   }
+  function toggleLanguage() {
+    selectLanguage(language === "ko" ? "en" : "ko");
+  }
   function languagePicker() {
     const picker = document.createElement("div");
     picker.className = "project-lang";
+    const control = document.createElement("span");
+    control.style.cssText = "display:inline-flex;align-items:center;gap:2px;cursor:pointer";
+    control.addEventListener("click", toggleLanguage);
+    picker.append(control);
     for (const lang of ["ko", "en"]) {
       const button = document.createElement("button");
       button.type = "button";
@@ -125,10 +132,9 @@
       button.textContent = lang.toUpperCase();
       button.setAttribute("aria-label", lang === "ko" ? "한국어" : "English");
       button.setAttribute("aria-pressed", String(lang === language));
-      button.addEventListener("click", () => selectLanguage(lang));
       buttons.push(button);
-      if (lang === "en") picker.append(" / ");
-      picker.append(button);
+      if (lang === "en") control.append(" / ");
+      control.append(button);
     }
     return picker;
   }
@@ -632,6 +638,16 @@
     } else {
       text.lang = project.descriptionHtml?.trim() ? "ko" : "en";
       draw(text.lang === "en");
+    }
+
+    if (project.descriptionHtml?.trim() || project.descriptionHtmlEn?.trim()) {
+      text.style.cursor = "pointer";
+      text.addEventListener("click", event => {
+        if (event.defaultPrevented || event.target.closest("a, button, input, textarea, select, img, video, audio")) return;
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed && text.contains(selection.anchorNode)) return;
+        toggleLanguage();
+      });
     }
 
     const overview = createOverview(project.overview);
