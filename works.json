@@ -261,7 +261,7 @@
       "show": {
         "list": true,
         "gallery": true,
-        "mobile": false
+        "mobile": true
       },
       "galleryOrder": 12,
       "projectId": "ichon-dongbu-centreville"
@@ -382,7 +382,7 @@
       "show": {
         "list": true,
         "gallery": true,
-        "mobile": false
+        "mobile": true
       },
       "galleryOrder": 18
     },
