@@ -106,20 +106,15 @@
     const key = String(value ?? "").trim().replace(/\s+/g, " ").toUpperCase();
     return koTerms[key] || (/^\d+F$/.test(key) ? "지상 " + key.slice(0,-1) + "층" : value);
   };
-  const savedLanguage = () => {
-    try { return localStorage.getItem("filt-language") === "en" ? "en" : "ko"; }
-    catch { return "ko"; }
-  };
-  const languages = { overview: savedLanguage() === "ko", description: savedLanguage() === "en" };
+  // Each project opens in Korean, independently of the OFFICE/NEWS preference.
+  let language = "ko";
   const buttons = [];
   function selectLanguage(lang) {
-    languages.overview = lang === "ko";
-    languages.description = lang === "en";
+    language = lang;
     try { localStorage.setItem("filt-language", lang); } catch {}
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.lang === lang)));
     Object.values(renderers).flat().forEach(fn => fn());
   }
-  window.addEventListener("pageshow", event => { if (event.persisted) selectLanguage(savedLanguage()); });
   function languagePicker() {
     const picker = document.createElement("div");
     picker.className = "project-lang";
@@ -129,7 +124,7 @@
       button.lang = lang;
       button.textContent = lang.toUpperCase();
       button.setAttribute("aria-label", lang === "ko" ? "한국어" : "English");
-      button.setAttribute("aria-pressed", String(lang === savedLanguage()));
+      button.setAttribute("aria-pressed", String(lang === language));
       button.addEventListener("click", () => selectLanguage(lang));
       buttons.push(button);
       if (lang === "en") picker.append(" / ");
@@ -140,8 +135,8 @@
   const renderers = { overview: [], description: [] };
   function bindLanguage(node, group, draw) {
     const paint = () => {
-      draw(languages[group]);
-      const ko = group === "overview" ? languages[group] : !languages[group];
+      const ko = language === "ko";
+      draw(group === "overview" ? ko : !ko);
       node.lang = ko ? "ko" : "en";
       node.title = ko ? "Switch to English" : "한국어로 보기";
       node.setAttribute("aria-label", (group === "overview" ? "Project information · " : "프로젝트 설명 · ") + node.title);
@@ -622,7 +617,6 @@
     const toolbar = document.createElement("header");
     toolbar.className = "view-toolbar";
     toolbar.innerHTML = '<div class="view-btns"><a class="integrated-view-btn" href="/works_list" aria-label="Back to works list"><svg class="icon-back" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="15 18 9 12 15 6"></polyline></svg><svg class="icon-list" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><line y1="0.5" x2="18" y2="0.5" stroke="#000" stroke-width="2"/><line y1="6.17" x2="18" y2="6.17" stroke="#000" stroke-width="4"/><line y1="11.83" x2="18" y2="11.83" stroke="#000" stroke-width="2"/><line y1="17.5" x2="18" y2="17.5" stroke="#000" stroke-width="2"/></svg></a></div>';
-    toolbar.append(languagePicker());
     return toolbar;
   };
 
@@ -650,8 +644,9 @@
 
     const overview = createOverview(project.overview);
     if (includeToolbar) sideSection.append(createToolbar());
-    if (!includeToolbar) overview.append(languagePicker());
-    sideSection.append(overview, text);
+    const picker = languagePicker();
+    if (includeToolbar) sideSection.append(text, picker, overview);
+    else sideSection.append(overview, picker, text);
     return { sideSection, overview };
   };
 
