@@ -186,57 +186,81 @@
     "fields": [
       {
         "label": "STATUS",
-        "value": "BUILT"
+        "value": "BUILT",
+        "labelKo": "상태",
+        "valueKo": "준공"
       },
       {
         "label": "YEAR",
-        "value": "2023–2025"
+        "value": "2023–2025",
+        "labelKo": "연도",
+        "valueKo": "2023-2025"
       },
       {
         "label": "LOCATION",
-        "value": "SUWON, KOREA"
+        "value": "SUWON, KOREA",
+        "labelKo": "위치",
+        "valueKo": "경기도, 수원시"
       },
       {
         "label": "PROGRAM",
-        "value": "RELIGIOUS"
+        "value": "RELIGIOUS",
+        "labelKo": "용도",
+        "valueKo": "종교시설"
       },
       {
         "label": "FLOORS",
-        "value": "3F"
+        "value": "3F",
+        "labelKo": "규모",
+        "valueKo": "지상 3층"
       },
       {
         "label": "TYPE",
-        "value": "RENOVATION"
+        "value": "RENOVATION",
+        "labelKo": "프로젝트 유형",
+        "valueKo": "리노베이션"
       },
       {
         "label": "BUILDING AREA",
         "value": "380.37㎡",
-        "areaM2": 380.37
+        "areaM2": 380.37,
+        "labelKo": "건축면적"
       },
       {
         "label": "TOTAL AREA",
         "value": "993.18㎡",
-        "areaM2": 993.18
+        "areaM2": 993.18,
+        "labelKo": "연면적"
       },
       {
         "label": "CLIENT",
-        "value": "YAEIN CHURCH"
+        "value": "YAEIN CHURCH",
+        "labelKo": "클라이언트",
+        "valueKo": "예인교회"
       },
       {
         "label": "CONSTRUCTION",
-        "value": "WAVEMIGHT"
+        "value": "WAVEMIGHT",
+        "labelKo": "시공",
+        "valueKo": "거류"
       },
       {
         "label": "LANDSCAPE",
-        "value": "OPENNESS"
+        "value": "OPENNESS",
+        "labelKo": "조경",
+        "valueKo": "오픈니스"
       },
       {
         "label": "ARTWORK",
-        "value": "JINSEON AHN"
+        "value": "JINSEON AHN",
+        "labelKo": "아트웍",
+        "valueKo": "안진선"
       },
       {
         "label": "PHOTOGRAPHER",
-        "value": "TEXTURE ON TEXTURE"
+        "value": "TEXTURE ON TEXTURE",
+        "labelKo": "사진",
+        "valueKo": "텍스처 온 텍스처"
       }
     ]
   },
@@ -431,12 +455,13 @@
       "rotation": 0
     }
   ],
-  "descriptionHtml": "<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-healing-center/PC/fc6b846770e7b.jpg\" alt=\"*리노베이션 전 예인교회 교육관\">\n  <figcaption class=\"side-caption\">*리노베이션 전 예인교회 교육관</figcaption>\n</figure>\n",
+  "descriptionHtml": "<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-healing-center/PC/fc6b846770e7b.jpg\" alt=\"&lt;리노베이션 전 예인교회 교육관&gt;\">\n  <figcaption class=\"side-caption\">&lt;리노베이션 전 예인교회 교육관&gt;</figcaption>\n</figure>\n",
   "description": [
     {
       "type": "image",
       "src": "assets/yaein-healing-center/PC/fc6b846770e7b.jpg",
-      "caption": "*리노베이션 전 예인교회 교육관"
+      "caption": "<리노베이션 전 예인교회 교육관>",
+      "captionEn": "<Yaein Church Education Building before renovation>"
     }
   ],
   "gallery": [
@@ -899,5 +924,6 @@
       "hidePc": false,
       "hideMob": false
     }
-  ]
+  ],
+  "descriptionHtmlEn": "<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/yaein-healing-center/PC/fc6b846770e7b.jpg\" alt=\"&lt;Yaein Church Education Building before renovation&gt;\">\n  <figcaption class=\"side-caption\">&lt;Yaein Church Education Building before renovation&gt;</figcaption>\n</figure>\n"
 }
