@@ -175,53 +175,75 @@
     "fields": [
       {
         "label": "STATUS",
-        "value": "BUILT"
+        "value": "BUILT",
+        "labelKo": "상태",
+        "valueKo": "준공"
       },
       {
         "label": "YEAR",
-        "value": "2024–2025"
+        "value": "2024–2025",
+        "labelKo": "연도",
+        "valueKo": "2024-2025"
       },
       {
         "label": "LOCATION",
-        "value": "SEOUL, \nSOUTH KOREA"
+        "value": "SEOUL, \nSOUTH KOREA",
+        "labelKo": "위치",
+        "valueKo": "서울시, 관악구"
       },
       {
         "label": "PROGRAM",
-        "value": "OFFICE"
+        "value": "OFFICE",
+        "labelKo": "용도",
+        "valueKo": "제2종근린생활시설 / 사무소"
       },
       {
         "label": "NUMBER OF FLOORS",
-        "value": "B1F|4F"
+        "value": "B1F|4F",
+        "labelKo": "규모",
+        "valueKo": "지하1층 / 지상4층"
       },
       {
         "label": "PROJECT TYPE",
-        "value": "RENOVATION & EXTENSION"
+        "value": "RENOVATION & EXTENSION",
+        "labelKo": "프로젝트 유형",
+        "valueKo": "증축 및 대수선"
       },
       {
         "label": "BUILDING AREA",
         "value": "56.35㎡",
-        "areaM2": 56.35
+        "areaM2": 56.35,
+        "labelKo": "건축면적"
       },
       {
         "label": "TOTAL FLOOR AREA",
         "value": "252.39㎡",
-        "areaM2": 252.39
+        "areaM2": 252.39,
+        "labelKo": "연면적"
       },
       {
         "label": "CLIENT",
-        "value": "TEMPIN"
+        "value": "TEMPIN",
+        "labelKo": "클라이언트",
+        "valueKo": "템프인(주)"
       },
       {
         "label": "CONSTRUCTION",
-        "value": "PS ENGINEERING"
+        "value": "PS ENGINEERING",
+        "labelKo": "시공",
+        "valueKo": "피에스엔지니어링(주)"
       },
       {
         "label": "PHOTOGRAPHER",
-        "value": "JANG MI"
+        "value": "JANG MI",
+        "labelKo": "사진",
+        "valueKo": "장미"
       },
       {
         "label": "COWORK",
-        "value": "NMG. ARCHITECTS"
+        "value": "NMG. ARCHITECTS",
+        "labelKo": "협업",
+        "valueKo": "네이밍건축사사무소"
       }
     ]
   },
@@ -409,29 +431,34 @@
       "rotation": 0
     }
   ],
-  "descriptionHtml": "<br><br>\n이 프로젝트는 일반주거지역의 소형 필지에 위치한 다가구 주택을 오피스로 리노베이션한 작업이다. 1990년에 준공된 기존 건물은 허가도서와 실제 건물의 대부분이 일치하지 않았다. 건물 후면에는 불법으로 증축된 발코니가 매달려 있었고, 발코니와 마당은 폴리카보네이트와 샌드위치 패널로 덧씌워져 있었다. 공간을 최대한 활용하기 위해 덧붙여진 구조물들이었다.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/tempin/PC/18ee9357fee2c.png\" alt=\"*리노베이션 전 건물 후면 위반건축물\">\n  <figcaption class=\"side-caption\">*리노베이션 전 건물 후면 위반건축물</figcaption>\n</figure>\n건물의 실제 윤곽과 구조를 파악하기 위해 부수적인 요소들을 모두 철거한 뒤 실측을 진행했다. 그 결과, 수직으로 이동할 수 있는 동선은 불법으로 축조된 발코니의 계단뿐이었다. 실측 과정에서는 건물의 구조 또한 예상과 달랐다. 1층은 철근콘크리트 구조였지만, 2층과 3층은 1층의 구조열과 무관하게 배치된 조적 벽체로 이루어져 있었다. 이 건물에 우선적으로 필요한 것은 적법한 수직 동선을 확보하고, 위반 요소를 모두 덜어내어 건물의 적법한 외형을 다시 형성하는 일이었다.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/tempin/PC/2529930afb6fc.png\" alt=\"*리노베이션 전 목화부동산 건물\">\n  <figcaption class=\"side-caption\">*리노베이션 전 목화부동산 건물</figcaption>\n</figure>\n철골 보강은 1층 기존 철근콘크리트 구조열을 따라 이루어졌다. 조적 내력벽이 어긋나 있던 2층과 3층, 그리고 새로 증축된 4층까지 하나의 구조열이 관통한다. 구조적 기능을 더 이상 수행하지 않는 내부의 조적 벽체는 대부분 철거되었지만, 문제는 구조열과 일치하지 않는 조적 외피였다.\n<br><br>\n덧댄 외피는 서로 다른 질서를 중재한다. 개방성을 확보하기 위해 기존 개구부는 구조열에 맞추어 선택적으로 철거하거나 유지하였고, 철거에 따라 지지가 필요한 조적 인방은 다시 보강하였다. 그 위에 적절한 단열 성능을 확보하기 위해 덧붙인 단열재는 스터코로 마감했다. 반복되는 T자 형태의 스터코는 보강된 구조열의 질서를 시각적으로 투영하고, 그 사이의 분절은 외피가 가볍게 덧붙여진 또 하나의 층위임을 드러낸다.\n<br><br>\n작은 건축면적 안에서 내부는 기능을 압축하고 전용면적을 최대한 확보하도록 계획하였다. 횡력에 저항하는 트러스는 건물의 양쪽 코너에 배치되어 계단실과 오피스 공간의 구석에서 X자 형태로 드러난다. 1층에서는 기존 철근콘크리트 구조와 이를 보강한 철판을 그대로 노출하였다. 기존 건물의 구조가 곧 내부의 마감이 된다. 2층부터 4층에서는 은빛의 철골을 노출하여 기존 건물 속에 새롭게 삽입된 구조를 드러냈다. 바닥과 벽은 무채색의 톤으로 정리하고, 구조와 기본적인 재료만으로 내부를 구성하였다. 절제된 내부에서는 개구부 너머의 외부 풍경이 상대적으로 선명하게 드러난다.\n<br><br>\n이 작은 건물의 외피는 정돈된 질서를 드러내지만, 그 형태를 구축하는 과정은 기존 건물이 지닌 구조적 불일치에서 시작된다. 안에서는 정렬된 구조가 노출되고, 밖에서는 하나의 표면으로 정리된다.\n<br><br>\n",
+  "descriptionHtml": "<br><br>\n이 프로젝트는 일반주거지역의 소형 필지에 위치한 다가구 주택을 오피스로 리노베이션한 작업이다. 1990년에 준공된 기존 건물은 허가도서와 실제 건물의 대부분이 일치하지 않았다. 건물 후면에는 불법으로 증축된 발코니가 매달려 있었고, 발코니와 마당은 폴리카보네이트와 샌드위치 패널로 덧씌워져 있었다. 공간을 최대한 활용하기 위해 덧붙여진 구조물들이었다.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/tempin/PC/18ee9357fee2c.png\" alt=\"&lt;리노베이션 전 건물 후면 위반건축물&gt;\">\n  <figcaption class=\"side-caption\">&lt;리노베이션 전 건물 후면 위반건축물&gt;</figcaption>\n</figure>\n건물의 실제 윤곽과 구조를 파악하기 위해 부수적인 요소들을 모두 철거한 뒤 실측을 진행했다. 그 결과, 수직으로 이동할 수 있는 동선은 불법으로 축조된 발코니의 계단뿐이었다. 실측 과정에서는 건물의 구조 또한 예상과 달랐다. 1층은 철근콘크리트 구조였지만, 2층과 3층은 1층의 구조열과 무관하게 배치된 조적 벽체로 이루어져 있었다. 이 건물에 우선적으로 필요한 것은 적법한 수직 동선을 확보하고, 위반 요소를 모두 덜어내어 건물의 적법한 외형을 다시 형성하는 일이었다.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/tempin/PC/2529930afb6fc.png\" alt=\"&lt;리노베이션 전 기존 건축물&gt;\">\n  <figcaption class=\"side-caption\">&lt;리노베이션 전 기존 건축물&gt;</figcaption>\n</figure>\n철골 보강은 1층 기존 철근콘크리트 구조열을 따라 이루어졌다. 조적 내력벽이 어긋나 있던 2층과 3층, 그리고 새로 증축된 4층까지 하나의 구조열이 관통한다. 구조적 기능을 더 이상 수행하지 않는 내부의 조적 벽체는 대부분 철거되었지만, 문제는 구조열과 일치하지 않는 조적 외피였다.\n<br><br>\n덧댄 외피는 서로 다른 질서를 중재한다. 개방성을 확보하기 위해 기존 개구부는 구조열에 맞추어 선택적으로 철거하거나 유지하였고, 철거에 따라 지지가 필요한 조적 인방은 다시 보강하였다. 그 위에 적절한 단열 성능을 확보하기 위해 덧붙인 단열재는 스터코로 마감했다. 반복되는 T자 형태의 스터코는 보강된 구조열의 질서를 시각적으로 투영하고, 그 사이의 분절은 외피가 가볍게 덧붙여진 또 하나의 층위임을 드러낸다.\n<br><br>\n작은 건축면적 안에서 내부는 기능을 압축하고 전용면적을 최대한 확보하도록 계획하였다. 횡력에 저항하는 트러스는 건물의 양쪽 코너에 배치되어 계단실과 오피스 공간의 구석에서 X자 형태로 드러난다. 1층에서는 기존 철근콘크리트 구조와 이를 보강한 철판을 그대로 노출하였다. 기존 건물의 구조가 곧 내부의 마감이 된다. 2층부터 4층에서는 은빛의 철골을 노출하여 기존 건물 속에 새롭게 삽입된 구조를 드러냈다. 바닥과 벽은 무채색의 톤으로 정리하고, 구조와 기본적인 재료만으로 내부를 구성하였다. 절제된 내부에서는 개구부 너머의 외부 풍경이 상대적으로 선명하게 드러난다.\n<br><br>\n이 작은 건물의 외피는 정돈된 질서를 드러내지만, 그 형태를 구축하는 과정은 기존 건물이 지닌 구조적 불일치에서 시작된다. 안에서는 정렬된 구조가 노출되고, 밖에서는 하나의 표면으로 정리된다.\n<br><br>\n",
   "description": [
     {
       "type": "text",
-      "text": "이 프로젝트는 일반주거지역의 소형 필지에 위치한 다가구 주택을 오피스로 리노베이션한 작업이다. 1990년에 준공된 기존 건물은 허가도서와 실제 건물의 대부분이 일치하지 않았다. 건물 후면에는 불법으로 증축된 발코니가 매달려 있었고, 발코니와 마당은 폴리카보네이트와 샌드위치 패널로 덧씌워져 있었다. 공간을 최대한 활용하기 위해 덧붙여진 구조물들이었다."
+      "text": "이 프로젝트는 일반주거지역의 소형 필지에 위치한 다가구 주택을 오피스로 리노베이션한 작업이다. 1990년에 준공된 기존 건물은 허가도서와 실제 건물의 대부분이 일치하지 않았다. 건물 후면에는 불법으로 증축된 발코니가 매달려 있었고, 발코니와 마당은 폴리카보네이트와 샌드위치 패널로 덧씌워져 있었다. 공간을 최대한 활용하기 위해 덧붙여진 구조물들이었다.",
+      "htmlEn": "This project involved the conversion of a multi-family house into an office building on a small plot in a residential district. Completed in 1990, the existing building bore little resemblance to its approved drawings. An illegally extended balcony projected from the rear of the building, while the balcony and courtyard had been covered with polycarbonate sheets and sandwich panels. These structures had been added over time to maximise the use of available space."
     },
     {
       "type": "image",
       "src": "assets/tempin/PC/18ee9357fee2c.png",
-      "caption": "*리노베이션 전 건물 후면 위반건축물"
+      "caption": "<리노베이션 전 건물 후면 위반건축물>",
+      "captionEn": "<Unauthorised additions at the rear of the building before renovation>"
     },
     {
       "type": "text",
-      "text": "건물의 실제 윤곽과 구조를 파악하기 위해 부수적인 요소들을 모두 철거한 뒤 실측을 진행했다. 그 결과, 수직으로 이동할 수 있는 동선은 불법으로 축조된 발코니의 계단뿐이었다. 실측 과정에서는 건물의 구조 또한 예상과 달랐다. 1층은 철근콘크리트 구조였지만, 2층과 3층은 1층의 구조열과 무관하게 배치된 조적 벽체로 이루어져 있었다. 이 건물에 우선적으로 필요한 것은 적법한 수직 동선을 확보하고, 위반 요소를 모두 덜어내어 건물의 적법한 외형을 다시 형성하는 일이었다."
+      "text": "건물의 실제 윤곽과 구조를 파악하기 위해 부수적인 요소들을 모두 철거한 뒤 실측을 진행했다. 그 결과, 수직으로 이동할 수 있는 동선은 불법으로 축조된 발코니의 계단뿐이었다. 실측 과정에서는 건물의 구조 또한 예상과 달랐다. 1층은 철근콘크리트 구조였지만, 2층과 3층은 1층의 구조열과 무관하게 배치된 조적 벽체로 이루어져 있었다. 이 건물에 우선적으로 필요한 것은 적법한 수직 동선을 확보하고, 위반 요소를 모두 덜어내어 건물의 적법한 외형을 다시 형성하는 일이었다.",
+      "htmlEn": "To establish the actual outline and structure of the building, we removed all ancillary elements before carrying out a measured survey. We found that the only means of vertical circulation was a staircase within the illegally constructed balcony. The survey also revealed an unexpected structural configuration. While the ground floor was built of reinforced concrete, the second and third floors consisted of masonry walls arranged independently of the structural grid below. The immediate priorities were to establish compliant vertical circulation and to restore the building to a legally permissible form by removing all unauthorised additions."
     },
     {
       "type": "image",
       "src": "assets/tempin/PC/2529930afb6fc.png",
-      "caption": "*리노베이션 전 목화부동산 건물"
+      "caption": "<리노베이션 전 기존 건축물>",
+      "captionEn": "<Existing building before renovation>"
     },
     {
       "type": "text",
-      "text": "철골 보강은 1층 기존 철근콘크리트 구조열을 따라 이루어졌다. 조적 내력벽이 어긋나 있던 2층과 3층, 그리고 새로 증축된 4층까지 하나의 구조열이 관통한다. 구조적 기능을 더 이상 수행하지 않는 내부의 조적 벽체는 대부분 철거되었지만, 문제는 구조열과 일치하지 않는 조적 외피였다.\n\n덧댄 외피는 서로 다른 질서를 중재한다. 개방성을 확보하기 위해 기존 개구부는 구조열에 맞추어 선택적으로 철거하거나 유지하였고, 철거에 따라 지지가 필요한 조적 인방은 다시 보강하였다. 그 위에 적절한 단열 성능을 확보하기 위해 덧붙인 단열재는 스터코로 마감했다. 반복되는 T자 형태의 스터코는 보강된 구조열의 질서를 시각적으로 투영하고, 그 사이의 분절은 외피가 가볍게 덧붙여진 또 하나의 층위임을 드러낸다.\n\n작은 건축면적 안에서 내부는 기능을 압축하고 전용면적을 최대한 확보하도록 계획하였다. 횡력에 저항하는 트러스는 건물의 양쪽 코너에 배치되어 계단실과 오피스 공간의 구석에서 X자 형태로 드러난다. 1층에서는 기존 철근콘크리트 구조와 이를 보강한 철판을 그대로 노출하였다. 기존 건물의 구조가 곧 내부의 마감이 된다. 2층부터 4층에서는 은빛의 철골을 노출하여 기존 건물 속에 새롭게 삽입된 구조를 드러냈다. 바닥과 벽은 무채색의 톤으로 정리하고, 구조와 기본적인 재료만으로 내부를 구성하였다. 절제된 내부에서는 개구부 너머의 외부 풍경이 상대적으로 선명하게 드러난다.\n\n이 작은 건물의 외피는 정돈된 질서를 드러내지만, 그 형태를 구축하는 과정은 기존 건물이 지닌 구조적 불일치에서 시작된다. 안에서는 정렬된 구조가 노출되고, 밖에서는 하나의 표면으로 정리된다."
+      "text": "철골 보강은 1층 기존 철근콘크리트 구조열을 따라 이루어졌다. 조적 내력벽이 어긋나 있던 2층과 3층, 그리고 새로 증축된 4층까지 하나의 구조열이 관통한다. 구조적 기능을 더 이상 수행하지 않는 내부의 조적 벽체는 대부분 철거되었지만, 문제는 구조열과 일치하지 않는 조적 외피였다.\n\n덧댄 외피는 서로 다른 질서를 중재한다. 개방성을 확보하기 위해 기존 개구부는 구조열에 맞추어 선택적으로 철거하거나 유지하였고, 철거에 따라 지지가 필요한 조적 인방은 다시 보강하였다. 그 위에 적절한 단열 성능을 확보하기 위해 덧붙인 단열재는 스터코로 마감했다. 반복되는 T자 형태의 스터코는 보강된 구조열의 질서를 시각적으로 투영하고, 그 사이의 분절은 외피가 가볍게 덧붙여진 또 하나의 층위임을 드러낸다.\n\n작은 건축면적 안에서 내부는 기능을 압축하고 전용면적을 최대한 확보하도록 계획하였다. 횡력에 저항하는 트러스는 건물의 양쪽 코너에 배치되어 계단실과 오피스 공간의 구석에서 X자 형태로 드러난다. 1층에서는 기존 철근콘크리트 구조와 이를 보강한 철판을 그대로 노출하였다. 기존 건물의 구조가 곧 내부의 마감이 된다. 2층부터 4층에서는 은빛의 철골을 노출하여 기존 건물 속에 새롭게 삽입된 구조를 드러냈다. 바닥과 벽은 무채색의 톤으로 정리하고, 구조와 기본적인 재료만으로 내부를 구성하였다. 절제된 내부에서는 개구부 너머의 외부 풍경이 상대적으로 선명하게 드러난다.\n\n이 작은 건물의 외피는 정돈된 질서를 드러내지만, 그 형태를 구축하는 과정은 기존 건물이 지닌 구조적 불일치에서 시작된다. 안에서는 정렬된 구조가 노출되고, 밖에서는 하나의 표면으로 정리된다.",
+      "htmlEn": "Steel reinforcement was introduced along the existing reinforced concrete grid on the ground floor. A single structural grid now extends through the second and third floors, where the load-bearing masonry walls had been misaligned, and continues up to the newly added fourth floor. Most of the internal masonry walls that no longer served a structural function were removed. The remaining challenge was the masonry envelope, which did not align with the reinforced structural grid.<br><br><br>The added envelope mediates between these different orders. To achieve greater openness, existing openings were selectively retained or enlarged in accordance with the structural grid, and masonry lintels requiring additional support were reinforced. An additional layer of insulation was applied to achieve adequate thermal performance and finished in stucco. The repeated T-shaped stucco elements visually project the order of the reinforced structure, while the joints between them reveal the envelope as another layer lightly applied to the existing building.<br><br><br>Within the small building footprint, functions were compactly arranged to maximise usable floor area. Steel cross-bracing resisting lateral forces was positioned at two corners of the building, appearing as X-shaped elements within the stairwell and at the corners of the office spaces. On the ground floor, the existing reinforced concrete structure and the steel plates used to strengthen it were left exposed. The structure of the existing building itself becomes the interior finish. On the second through fourth floors, the exposed silver-toned steelwork reveals the new structure inserted into the existing building. The floors and walls are finished in neutral tones, allowing the interior to be defined by its structure and a limited palette of basic materials. Against this restrained interior, the views beyond the openings appear all the more distinct.<br><br><br>The envelope of this small building presents a coherent order, yet the process of constructing its form began with the structural discrepancies of the existing building. Inside, the aligned structure is exposed; outside, it is brought together into a single surface."
     }
   ],
   "gallery": [
@@ -877,5 +904,6 @@
       "hidePc": false,
       "hideMob": false
     }
-  ]
+  ],
+  "descriptionHtmlEn": "<br><br>\nThis project involved the conversion of a multi-family house into an office building on a small plot in a residential district. Completed in 1990, the existing building bore little resemblance to its approved drawings. An illegally extended balcony projected from the rear of the building, while the balcony and courtyard had been covered with polycarbonate sheets and sandwich panels. These structures had been added over time to maximise the use of available space.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/tempin/PC/18ee9357fee2c.png\" alt=\"&lt;Unauthorised additions at the rear of the building before renovation&gt;\">\n  <figcaption class=\"side-caption\">&lt;Unauthorised additions at the rear of the building before renovation&gt;</figcaption>\n</figure>\nTo establish the actual outline and structure of the building, we removed all ancillary elements before carrying out a measured survey. We found that the only means of vertical circulation was a staircase within the illegally constructed balcony. The survey also revealed an unexpected structural configuration. While the ground floor was built of reinforced concrete, the second and third floors consisted of masonry walls arranged independently of the structural grid below. The immediate priorities were to establish compliant vertical circulation and to restore the building to a legally permissible form by removing all unauthorised additions.\n<br><br>\n<figure class=\"side-figure\">\n  <img class=\"side-single-img\" src=\"assets/tempin/PC/2529930afb6fc.png\" alt=\"&lt;Existing building before renovation&gt;\">\n  <figcaption class=\"side-caption\">&lt;Existing building before renovation&gt;</figcaption>\n</figure>\nSteel reinforcement was introduced along the existing reinforced concrete grid on the ground floor. A single structural grid now extends through the second and third floors, where the load-bearing masonry walls had been misaligned, and continues up to the newly added fourth floor. Most of the internal masonry walls that no longer served a structural function were removed. The remaining challenge was the masonry envelope, which did not align with the reinforced structural grid.\n<br><br>\nThe added envelope mediates between these different orders. To achieve greater openness, existing openings were selectively retained or enlarged in accordance with the structural grid, and masonry lintels requiring additional support were reinforced. An additional layer of insulation was applied to achieve adequate thermal performance and finished in stucco. The repeated T-shaped stucco elements visually project the order of the reinforced structure, while the joints between them reveal the envelope as another layer lightly applied to the existing building.\n<br><br>\nWithin the small building footprint, functions were compactly arranged to maximise usable floor area. Steel cross-bracing resisting lateral forces was positioned at two corners of the building, appearing as X-shaped elements within the stairwell and at the corners of the office spaces. On the ground floor, the existing reinforced concrete structure and the steel plates used to strengthen it were left exposed. The structure of the existing building itself becomes the interior finish. On the second through fourth floors, the exposed silver-toned steelwork reveals the new structure inserted into the existing building. The floors and walls are finished in neutral tones, allowing the interior to be defined by its structure and a limited palette of basic materials. Against this restrained interior, the views beyond the openings appear all the more distinct.\n<br><br>\nThe envelope of this small building presents a coherent order, yet the process of constructing its form began with the structural discrepancies of the existing building. Inside, the aligned structure is exposed; outside, it is brought together into a single surface.\n<br><br>\n"
 }
