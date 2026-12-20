@@ -50,9 +50,7 @@
 }
 
 .filt-page #filt-pc-home-v2 .side-panel {
-  --menu-ink: #000;
-  color: var(--menu-ink);
-  transition: color .3s ease, border-color .3s ease;
+  color: #000;
   position: fixed;
   top: 0;
   left: 0;
@@ -94,6 +92,7 @@
   width: 240px;
   height: 410px;
   color: inherit;
+  transition: none;
   cursor: pointer;
 }
 .filt-page #filt-pc-home-v2 .logo-btn svg {
@@ -132,7 +131,7 @@
   line-height: var(--filt-line-menu, 1.6);
   letter-spacing: 0.4px;
   text-decoration: none !important;
-  transition: all var(--filt-motion-hover, 0.2s) ease;
+  transition: transform var(--filt-motion-hover, 0.2s) ease;
 }
 .filt-page #filt-pc-home-v2 .panel-menu a:hover {
   color: var(--filt-key, #BD005E);
@@ -707,9 +706,8 @@ body.menu-open .filt-page .info-desktop .left {
   .filt-page .office-section { margin-left: 0; }
 }
 
-.filt-page #filt-pc-home-v2 .side-panel[data-ink="white"] { --menu-ink: #fff; }
 .filt-page #filt-pc-home-v2 .side-panel :is(.panel-footer, .panel-footer svg, .office-name p, .panel-menu, .panel-menu li, .panel-menu ul) { color: inherit; }
-.filt-page #filt-pc-home-v2 .panel-footer .filt-menu-contact a:is(:hover,:focus-visible) { box-shadow: inset 0 -1px var(--menu-ink); }
+.filt-page #filt-pc-home-v2 .panel-footer .filt-menu-contact a:is(:hover,:focus-visible) { box-shadow: inset 0 -1px var(--filt-key, #BD005E); }
 .filt-page #filt-pc-home-v2 a.project-caption-title[aria-hidden="false"] {
   pointer-events: auto;
   width: max-content;

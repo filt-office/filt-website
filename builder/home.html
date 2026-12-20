@@ -147,7 +147,6 @@
               ctx.input(slide, "title", { placeholder: "영문 캡션", "aria-label": `${index + 1}번 슬라이드 영문 캡션` }),
               ctx.input(slide, "titleKo", { placeholder: "국문 캡션", "aria-label": `${index + 1}번 슬라이드 국문 캡션` }),
               ctx.input(slide, "alt", { placeholder: "설명 (alt)", keepEmpty: true }),
-              selectField("menuColor", "메뉴 색상", [["black", "메뉴 · 검정"], ["white", "메뉴 · 흰색"]]),
               project,
               h("select", {
                 onchange: (event) => {
