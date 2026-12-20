@@ -220,7 +220,7 @@
   <div id="thumbPopup"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="store.js"></script>
+  <script src="store.js?v=66b02e4"></script>
   <script src="add-controls.js"></script>
   <script src="row-menu.js"></script>
   <script>
@@ -409,6 +409,28 @@
 
     // ---------- detail page link ----------
 
+    const imageCount = (id, info) => {
+      if (info.images != null) {
+        return h("span", { title: (info.runtime ? "게시용" : "임시저장") + " PC 이미지 수" }, `${info.images}장`);
+      }
+      const retry = h("button", {
+        title: "사진 수 조회 실패 · 클릭하여 다시 조회",
+        onclick: async () => {
+          retry.disabled = true;
+          retry.textContent = "조회 중";
+          try {
+            info.images = await readImageCount(id, info);
+            retry.replaceWith(imageCount(id, info));
+          } catch (error) {
+            retry.disabled = false;
+            retry.textContent = "재조회";
+            toast(error.message || "사진 수를 불러오지 못했습니다.", true);
+          }
+        },
+      }, "재조회");
+      return retry;
+    };
+
     const detailCell = (work) => {
       const info = projectInfo[work.projectId];
       if (!work.projectId || !info) {
@@ -418,7 +440,7 @@
       return h("td", { class: "detail" }, h("div", { class: "detail-box", title: work.projectId },
         h("span", { class: info.runtime ? "on" : "", title: info.runtime ? "게시용 저장됨" : "임시저장만 있음" }, info.runtime ? "게시" : "임시"),
         h("button", { onclick: () => openDetail(work.projectId) }, "편집"),
-        h("span", { title: info.images == null ? "사진 수를 불러오지 못했습니다" : (info.runtime ? "게시용" : "임시저장") + " PC 이미지 수" }, info.images == null ? "확인 불가" : `${info.images}장`)));
+        imageCount(work.projectId, info)));
     };
 
     // Who last changed the row, when, and which columns (written by store.saveWorks).
@@ -703,13 +725,17 @@
 
     // ---------- load / save ----------
 
+    const readImageCount = async (id, entry) => {
+      const { project } = await store.getProjectVersion(id, entry.runtime ? "runtime" : "draft");
+      return (project.desktop?.images || project.images || []).length;
+    };
+
     const loadProjects = async () => {
       projects = await store.listProjects();
       projectInfo = {};
       await Promise.all(projects.map(async (entry) => {
         try {
-          const { project } = await store.getProjectVersion(entry.id, entry.runtime ? "runtime" : "draft");
-          projectInfo[entry.id] = { ...entry, images: (project.desktop?.images || project.images || []).length };
+          projectInfo[entry.id] = { ...entry, images: await readImageCount(entry.id, entry) };
         } catch {
           projectInfo[entry.id] = { ...entry, images: null };
         }
