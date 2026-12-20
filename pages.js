@@ -259,10 +259,15 @@
     overlay.append(svg);
 
     const panel = el("aside", "side-panel");
-    const setMenuColor = index => {
-      panel.dataset.ink = data.slides?.[index]?.menuColor === "white" ? "white" : "black";
+    // Start when the menu becomes visible, independently of slide changes.
+    let inkCycle;
+    const startMenuCycle = () => {
+      inkCycle?.cancel();
+      if (reduced) return;
+      inkCycle = panel.animate([{ color: "#000" }, { color: "#fff" }], {
+        delay: 1500, duration: 8000, direction: "alternate", iterations: Infinity, easing: "ease-in-out",
+      });
     };
-    setMenuColor(0);
     const logoButton = el("a", "logo-btn");
     logoButton.href = "/";
     logoButton.setAttribute("aria-label", "홈으로 이동");
@@ -388,8 +393,6 @@
       void incoming.offsetWidth;
       void incomingTitle.offsetWidth;
       const duration = reduced ? 0 : designMs("--filt-motion-slide", 1000);
-      const changeInk = () => setMenuColor(next);
-      const inkTimer = setTimeout(changeInk, Math.max(0, (duration - 300) / 2));
       const easing = designValue("--filt-motion-slide-ease") || "cubic-bezier(.45,0,.55,1)";
       old.style.transition = incoming.style.transition = `transform ${duration}ms ${easing}`;
       old.style.transform = `translateY(${-direction * 100}%)`;
@@ -401,8 +404,6 @@
       const settle = () => {
         if (ended) return;
         ended = true;
-        clearTimeout(inkTimer);
-        changeInk();
         caption.inert = false;
         old.style.visibility = "hidden";
         old.style.transition = "none";
@@ -552,6 +553,7 @@
       menuLogoSvg.style.visibility = "";
       overlay.hidden = true;
       panel.inert = false;
+      startMenuCycle();
       gallery.inert = false;
       startAuto();
     };
@@ -630,7 +632,9 @@
       clearTimeout(watchdog);
     });
     window.addEventListener("pageshow", (event) => {
-      if (event.persisted) { finishIntro(); startAuto(); }
+      if (!event.persisted) return;
+      if (!introDone) finishIntro();
+      else { startMenuCycle(); startAuto(); }
     });
     // Runs once the root is in the page.
     root.start = () => {
