@@ -259,15 +259,10 @@
     overlay.append(svg);
 
     const panel = el("aside", "side-panel");
-    // Start when the menu becomes visible, independently of slide changes.
-    let inkCycle;
-    const startMenuCycle = () => {
-      inkCycle?.cancel();
-      if (reduced) return;
-      inkCycle = panel.animate([{ color: "#000" }, { color: "#fff" }], {
-        delay: 1500, duration: 8000, direction: "alternate", iterations: Infinity, easing: "ease-in-out",
-      });
+    const setMenuColor = index => {
+      panel.style.color = data.slides?.[index]?.menuColor === "white" ? "#fff" : "#000";
     };
+    setMenuColor(0);
     const logoButton = el("a", "logo-btn");
     logoButton.href = "/";
     logoButton.setAttribute("aria-label", "홈으로 이동");
@@ -420,6 +415,7 @@
         caption.setAttribute("aria-label", titleTexts[next]);
         incoming.removeEventListener("transitionend", onEnd);
         current = next;
+        setMenuColor(current);
         sliding = false;
       };
       const onEnd = (event) => { if (event.target === incoming && event.propertyName === "transform") settle(); };
@@ -553,7 +549,6 @@
       menuLogoSvg.style.visibility = "";
       overlay.hidden = true;
       panel.inert = false;
-      startMenuCycle();
       gallery.inert = false;
       startAuto();
     };
@@ -634,7 +629,7 @@
     window.addEventListener("pageshow", (event) => {
       if (!event.persisted) return;
       if (!introDone) finishIntro();
-      else { startMenuCycle(); startAuto(); }
+      else startAuto();
     });
     // Runs once the root is in the page.
     root.start = () => {

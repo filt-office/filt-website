@@ -18,6 +18,8 @@
     .slide-body { display: grid; border-top: 1px solid #111; }
     .slide-body input, .slide-body select { width: 100%; height: 30px; padding: 0 8px; border: 0; background: #fff; }
     .slide-body select, .slide-body input + input { border-top: 1px solid var(--line); }
+    .slide-body .white-menu { display:flex; align-items:center; gap:6px; min-height:30px; padding:0 8px; cursor:pointer; border-top:1px solid var(--line); }
+    .slide-body .white-menu input { width:14px; height:14px; margin:0; padding:0; cursor:pointer; }
     .slide-body input:focus, .slide-body select:focus { outline: 2px solid #111; outline-offset: -2px; }
   </style>
 </head>
@@ -147,6 +149,15 @@
               ctx.input(slide, "title", { placeholder: "영문 캡션", "aria-label": `${index + 1}번 슬라이드 영문 캡션` }),
               ctx.input(slide, "titleKo", { placeholder: "국문 캡션", "aria-label": `${index + 1}번 슬라이드 국문 캡션` }),
               ctx.input(slide, "alt", { placeholder: "설명 (alt)", keepEmpty: true }),
+              h("label", { class: "white-menu" },
+                h("input", {
+                  type: "checkbox", checked: slide.menuColor === "white",
+                  "aria-label": (index + 1) + "번 슬라이드 흰색 메뉴",
+                  onchange: event => {
+                    slide.menuColor = event.target.checked ? "white" : "black";
+                    ctx.markDirty();
+                  },
+                }), "흰색 메뉴"),
               project,
               h("select", {
                 onchange: (event) => {
