@@ -342,9 +342,12 @@
 
 .filt-project-mount .fixed-table table {
   width: 100%;
-  border-collapse: collapse;
+  position: relative;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
   table-layout: fixed;
-  border-top: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 .filt-project-mount .fixed-table td {
@@ -352,10 +355,11 @@
   padding: 2px 5px;
   font-size: var(--overview-font-size);
   box-sizing: border-box;
-  border-bottom: 0.5px solid #000 !important;
+  position: relative;
+  border: 0 !important;
+  box-shadow: none !important;
   font-weight: var(--filt-weight-overview, 400);
   vertical-align: top;
-  border-right: 0.5px solid #000 !important;
 }
 
 /* A field is one cell: label top left, value bottom right, both as wide as the cell (breaks are the editor's). */
@@ -384,23 +388,26 @@
   text-align: right;
 }
 
-.filt-project-mount .fixed-table tr:first-child td {
-  border-top: 0 !important;
+/* One vertical rule for the full scrollable table. Draw horizontal segments
+   only below cells, so the two-row title and incomplete rows need no extra borders. */
+.filt-project-mount .fixed-table table::after,
+.filt-project-mount .fixed-table tr:not(:last-child) > td::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: #000;
+  transform-origin: top left;
 }
-
-/* The last row sits on the window's bottom edge: no bottom line, odd or even (mobile draws its own). */
-.filt-project-mount .fixed-table tr:last-child td {
-  border-bottom: 0 !important;
+.filt-project-mount .fixed-table table::after {
+  inset: 0 auto 0 50%;
+  width: 1px;
+  transform: scaleX(.5);
 }
-
-/* The last cell of a row meets the panel edge, so it draws no right border. */
-.filt-project-mount .fixed-table tr > td:last-child {
-  border-right: 0 !important;
-}
-
-/* An odd last row ends in the middle column; the centre line still runs to the bottom. */
-.filt-project-mount .fixed-table tr:nth-child(n + 3):last-child > td.field:only-child {
-  border-right: 0.5px solid #000 !important;
+.filt-project-mount .fixed-table tr:not(:last-child) > td::after {
+  inset: auto 0 0;
+  height: 1px;
+  transform-origin: bottom left;
+  transform: scaleY(.5);
 }
 
 /* 프로젝트 타이틀 셀 (2행 높이) */
@@ -409,7 +416,6 @@
   padding-top: 5px;
   text-align: left !important;
   vertical-align: top !important;
-  border-right: 0.5px solid #000;
 }
 
 .filt-project-mount .project-title-en {
@@ -628,23 +634,10 @@ body.filt-menu-open .filt-project-mount .img-section {
     max-height: none;
     height: auto !important;
     overflow: visible !important;
-    border-top: 0.5px solid #000 !important;
-  }
-
-  .filt-project-mount .fixed-table::after {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    border-left: 0.5px solid #000;
-    content: "";
-    pointer-events: none;
+    border-block: 0.5px solid #000 !important;
   }
 
   .filt-project-mount .fixed-table table {
-    border-collapse: separate;
-    border-spacing: 0;
-    border-top: 0 !important;
     font-size: 1rem;
     letter-spacing: 0.4px;
   }
@@ -654,8 +647,6 @@ body.filt-menu-open .filt-project-mount .img-section {
     padding: 3px 5px;
     font-size: var(--overview-font-size);
     line-height: var(--filt-line-overview, 1.6);
-    border: 0 !important;
-    box-shadow: inset 0 -0.5px 0 #000;
     overflow-wrap: break-word;
     word-break: normal;
     vertical-align: top;
@@ -665,29 +656,11 @@ body.filt-menu-open .filt-project-mount .img-section {
     min-height: calc(var(--overview-row-height) - 6px);
   }
 
-  /* An odd last row: the centre line is already the table's ::after, so no extra right border; the
-     bottom line runs on under the empty half to the table's edge. */
-  .filt-project-mount .fixed-table tr:nth-child(n + 3):last-child > td.field:only-child {
-    position: relative;
-    border-right: 0 !important;
-  }
-
-  .filt-project-mount .fixed-table tr:nth-child(n + 3):last-child > td.field:only-child::after {
-    position: absolute;
-    bottom: 0;
-    left: 100%;
-    width: 100%;
-    border-bottom: 0.5px solid #000;
-    content: "";
-    pointer-events: none;
-  }
-
   .filt-project-mount .fixed-table .project-title-cell {
     height: calc(var(--overview-row-height) * 2) !important;
     padding-top: 3px;
     text-align: left !important;
     vertical-align: top !important;
-    box-shadow: inset 0 -0.5px 0 #000;
   }
 
   .filt-project-mount .project-title-en,
@@ -697,7 +670,8 @@ body.filt-menu-open .filt-project-mount .img-section {
 
   .filt-project-mount .project-title-en {
     line-height: calc(var(--filt-line-overview-title, 1.3) * 1.0769);
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .filt-project-mount .project-subtitle {
