@@ -669,11 +669,11 @@
         button.type = "button";
         button.lang = lang;
         button.setAttribute("aria-label", lang === "ko" ? "한국어" : "English");
-        button.addEventListener("click", () => select(lang));
         choices.push(button);
         if (lang === "en") group.append(" / ");
         group.append(button);
       }
+      group.addEventListener("click", () => select(current === "ko" ? "en" : "ko"));
       parent.append(group);
     }
     paint();
@@ -885,6 +885,7 @@
   const renderNews = (data) => {
     const news = data.news || [];
     const recruit = data.recruit || [];
+    mount.style.minHeight = "100dvh";
     let english = false;
     const updates = [];
     const localized = (entry, key) => {
