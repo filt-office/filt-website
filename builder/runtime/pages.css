@@ -486,6 +486,35 @@ body.menu-open .filt-page .info-desktop .left {
 }
 .filt-page .info-desktop .thumb.show { opacity: 1; }
 
+.filt-page .info-desktop[data-page="news"] .right { height: 100%; }
+.filt-page .info-desktop[data-page="news"] .thumbnail {
+  top: 0;
+  flex-direction: column;
+  max-height: 85vh;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.filt-page .info-desktop[data-page="news"] .thumbnail.show { opacity: 1; }
+.filt-page .info-desktop[data-page="news"] .thumb {
+  min-height: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 1;
+}
+.filt-page .info-desktop[data-page="news"] .thumb[hidden],
+.filt-page .news-preview-text:empty { display: none; }
+.filt-page .news-preview-text {
+  flex: none;
+  padding-top: 8px;
+  color: #000;
+  font-size: var(--filt-size-list, 12px);
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* OFFICE people photo: kept at its uploaded ratio. */
 .filt-page .info-desktop .portrait .thumb { max-height: calc(100vh - 300px); object-fit: contain; }
 

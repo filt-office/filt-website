@@ -927,9 +927,16 @@
     const thumbnail = el("div", "thumbnail");
     const thumb = el("img", "thumb");
     thumb.alt = "preview";
-    thumbnail.append(thumb);
+    const caption = el("div", "news-preview-text");
+    thumbnail.append(thumb, caption);
     right.append(thumbnail);
     let hideTimeout = null;
+    let activeEntry = null;
+    const paintPreview = () => {
+      caption.textContent = activeEntry ? localized(activeEntry, "text") : "";
+      thumb.alt = activeEntry ? title(activeEntry) : "";
+    };
+    updates.push(paintPreview);
     const desktopRow = (entry, hiring = false) => {
       const item = el("div", "item");
       item.append(
@@ -939,14 +946,20 @@
         bind("span", "", () => localized(entry, "author")),
       );
       item.addEventListener("mouseenter", () => {
-        if (!entry.image) return;
         clearTimeout(hideTimeout);
-        thumb.src = resolveAsset(entry.image);
-        if (thumb.complete) thumb.classList.add("show");
-        else thumb.onload = () => thumb.classList.add("show");
+        activeEntry = entry;
+        paintPreview();
+        thumb.hidden = !entry.image;
+        thumb.onerror = () => { thumb.hidden = true; };
+        if (entry.image) thumb.src = resolveAsset(entry.image);
+        else thumb.removeAttribute("src");
+        thumbnail.classList.add("show");
       });
       item.addEventListener("mouseleave", () => {
-        hideTimeout = setTimeout(() => thumb.classList.remove("show"), 200);
+        hideTimeout = setTimeout(() => {
+          thumbnail.classList.remove("show");
+          activeEntry = null;
+        }, 200);
       });
       if (entry.link) item.addEventListener("click", () => go(entry.link));
       return item;
