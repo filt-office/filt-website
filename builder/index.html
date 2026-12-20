@@ -418,7 +418,7 @@
       return h("td", { class: "detail" }, h("div", { class: "detail-box", title: work.projectId },
         h("span", { class: info.runtime ? "on" : "", title: info.runtime ? "게시용 저장됨" : "임시저장만 있음" }, info.runtime ? "게시" : "임시"),
         h("button", { onclick: () => openDetail(work.projectId) }, "편집"),
-        h("span", { title: "PC 이미지 수" }, `${info.images}장`)));
+        h("span", { title: info.images == null ? "사진 수를 불러오지 못했습니다" : (info.runtime ? "게시용" : "임시저장") + " PC 이미지 수" }, info.images == null ? "확인 불가" : `${info.images}장`)));
     };
 
     // Who last changed the row, when, and which columns (written by store.saveWorks).
@@ -708,10 +708,10 @@
       projectInfo = {};
       await Promise.all(projects.map(async (entry) => {
         try {
-          const { project } = await store.getProject(entry.id);
-          projectInfo[entry.id] = { ...entry, images: (project.images || []).length };
+          const { project } = await store.getProjectVersion(entry.id, entry.runtime ? "runtime" : "draft");
+          projectInfo[entry.id] = { ...entry, images: (project.desktop?.images || project.images || []).length };
         } catch {
-          projectInfo[entry.id] = { ...entry, images: 0 };
+          projectInfo[entry.id] = { ...entry, images: null };
         }
       }));
     };

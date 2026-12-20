@@ -194,7 +194,14 @@
       img.addEventListener("load", setRatio, { once: true });
       if (img.complete) setRatio();
       thumbBox.append(img);
-      item.append(thumbBox, el("h6", "works-title", `${work.nameKo || ""}|${work.nameEn || ""}`));
+      const title = el("h6", "works-title");
+      for (const [lang, name] of [["ko", work.nameKo], ["en", work.nameEn]]) {
+        if (!name?.trim()) continue;
+        const label = el("span", "", name.trim());
+        label.lang = lang;
+        title.append(label);
+      }
+      item.append(thumbBox, title);
       linkTo(item, work);
       grid.append(item);
       return item;

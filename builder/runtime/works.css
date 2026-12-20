@@ -421,3 +421,6 @@ body.menu-open .filt-works .left {
   .filt-works .works-thumb img { width: 80%; margin-inline: auto; }
   .filt-works .works-thumb img.is-portrait { width: 40%; max-height: none; }
 }
+
+.filt-works .works-title > span { display:block; word-break:keep-all; overflow-wrap:anywhere; }
+.filt-works .works-title > span + span { font-size:.88em; color:#555; margin-top:2px; }

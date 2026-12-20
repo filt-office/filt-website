@@ -178,7 +178,7 @@
 
   const local = {
     listProjects: () => localApi("/api/projects"),
-    getProject: (id) => localApi(`/api/projects/${encodeURIComponent(id)}`),
+    getProject: (id, from) => localApi(`/api/projects/${encodeURIComponent(id)}${from ? "?from=" + from : ""}`),
     saveProject: (id, target, project) => localApi(`/api/projects/${encodeURIComponent(id)}?target=${target}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -325,8 +325,9 @@
       }));
       return [...map.values()].sort((a, b) => a.id.localeCompare(b.id));
     },
-    getProject: async (id) => {
+    getProject: async (id, from) => {
       for (const [status, path] of [["draft", `drafts/${id}.json`], ["runtime", `runtime/projects/${id}.json`]]) {
+        if (from && status !== from) continue;
         const text = await readText(path);
         if (text !== null) return { status, project: JSON.parse(text) };
       }
@@ -941,8 +942,19 @@
       loadedWorks = copy(data);
       return result;
     },
+    // The list reports the exact version shown by its status badge.
+    getProjectVersion: (id, from) => backend.getProject(id, from),
     getProject: async (id) => {
-      const result = await backend.getProject(id);
+      let result = await backend.getProject(id);
+      // A newly created detail starts with an empty draft. Saving for release
+      // does not delete it. Only prefer a demonstrably newer saved version.
+      if (result.status === "draft" && result.project.edited?.at) {
+        const entry = (await backend.listProjects()).find(row => row.id === id);
+        if (entry?.runtime) {
+          const saved = await backend.getProject(id, "runtime");
+          if (Date.parse(saved.project.edited?.at) > Date.parse(result.project.edited.at)) result = saved;
+        }
+      }
       loadedProjects.set(id, copy(result.project));
       return result;
     },

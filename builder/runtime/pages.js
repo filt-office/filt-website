@@ -259,6 +259,10 @@
     overlay.append(svg);
 
     const panel = el("aside", "side-panel");
+    const setMenuColor = index => {
+      panel.dataset.ink = data.slides?.[index]?.menuColor === "white" ? "white" : "black";
+    };
+    setMenuColor(0);
     const logoButton = el("a", "logo-btn");
     logoButton.href = "/";
     logoButton.setAttribute("aria-label", "홈으로 이동");
@@ -288,7 +292,7 @@
       <text x="20" y="35.5" dominant-baseline="central">E | office@filt.kr</text>
     </g>
   </mask></defs>
-  <rect width="100%" height="100%" fill="black" mask="url(#filt-contact-cutout)"/>
+  <rect width="100%" height="100%" fill="currentColor" mask="url(#filt-contact-cutout)"/>
 </svg><div class="filt-menu-contact"><a href="tel:+8223369729">T | +82 (0)2 336 9729</a><a href="mailto:office@filt.kr">E | office@filt.kr</a></div>`;
     panel.append(logoButton, officeName, el("div", "vert"), el("div", "divider-top"), nav, footer);
 
@@ -309,11 +313,17 @@
     const caption = el("div", "project-caption");
     const titleTexts = (data.slides || []).map((slide) => slide.title || slide.alt || "");
     const titleSlides = (data.slides || []).map((slide, index) => {
-      const row = el("div", "project-caption-title");
+      const linked = /^[a-z0-9-]+$/.test(slide.projectId || "");
+      const row = el(linked ? "a" : "div", "project-caption-title");
+      if (linked) {
+        row.href = "/project?id=" + encodeURIComponent(slide.projectId);
+        row.setAttribute("aria-label", (slide.titleKo || titleTexts[index]) + " 상세 보기");
+      }
       const english = el("span", "", titleTexts[index]);
       english.lang = "en";
       const korean = el("span", "", slide.titleKo || "");
       korean.lang = "ko";
+      if (linked) (titleTexts[index] ? english : korean).append(" ↗");
       row.append(english, korean);
       row.style.visibility = index === 0 ? "visible" : "hidden";
       row.style.transform = "translateY(0)";
@@ -359,6 +369,7 @@
     const goTo = (next, direction) => {
       if (!introDone || sliding || next === current || !slides[next]) return;
       sliding = true;
+      caption.inert = true;
       const old = slides[current];
       const incoming = slides[next];
       const oldTitle = titleSlides[current];
@@ -377,6 +388,8 @@
       void incoming.offsetWidth;
       void incomingTitle.offsetWidth;
       const duration = reduced ? 0 : designMs("--filt-motion-slide", 1000);
+      const changeInk = () => setMenuColor(next);
+      const inkTimer = setTimeout(changeInk, Math.max(0, (duration - 300) / 2));
       const easing = designValue("--filt-motion-slide-ease") || "cubic-bezier(.45,0,.55,1)";
       old.style.transition = incoming.style.transition = `transform ${duration}ms ${easing}`;
       old.style.transform = `translateY(${-direction * 100}%)`;
@@ -388,6 +401,9 @@
       const settle = () => {
         if (ended) return;
         ended = true;
+        clearTimeout(inkTimer);
+        changeInk();
+        caption.inert = false;
         old.style.visibility = "hidden";
         old.style.transition = "none";
         old.style.transform = "translateY(0)";
@@ -418,11 +434,15 @@
       });
     });
     // Between the panel and the right 20%, the photo opens WORKS.
-    const isWorks = (event) => !event.target.closest(".click-zone")
+    const isWorks = (event) => !event.target.closest(".click-zone, .project-caption")
       && event.clientX >= panel.getBoundingClientRect().right
       && event.clientX < document.documentElement.clientWidth * 0.8;
     gallery.addEventListener("mousemove", (event) => { gallery.style.cursor = isWorks(event) ? "pointer" : "default"; });
     gallery.addEventListener("click", (event) => { if (introDone && isWorks(event)) go(target); });
+    caption.addEventListener("focusin", () => clearInterval(autoTimer));
+    caption.addEventListener("focusout", startAuto);
+    caption.addEventListener("mouseenter", () => clearInterval(autoTimer));
+    caption.addEventListener("mouseleave", startAuto);
     document.addEventListener("visibilitychange", startAuto);
     window.addEventListener("pagehide", () => clearInterval(autoTimer));
 
@@ -629,6 +649,43 @@
     home.start();
   };
 
+  const savedLanguage = () => {
+    try { return localStorage.getItem("filt-language") === "en" ? "en" : "ko"; }
+    catch { return "ko"; }
+  };
+  const languageControls = (desktop, mobile, initial, onChange) => {
+    let current = initial;
+    const choices = [];
+    const paint = () => {
+      mount.lang = current;
+      choices.forEach(button => button.setAttribute("aria-pressed", String(button.lang === current)));
+    };
+    const select = lang => {
+      if (current === lang) return;
+      current = lang;
+      try { localStorage.setItem("filt-language", lang); } catch {}
+      paint();
+      onChange(lang);
+    };
+    for (const parent of [desktop.querySelector(".sec__header"), mobile.querySelector(".category-filter")]) {
+      const group = el("div", "filt-lang");
+      for (const lang of ["ko", "en"]) {
+        const button = el("button", "", lang.toUpperCase());
+        button.type = "button";
+        button.lang = lang;
+        button.setAttribute("aria-label", lang === "ko" ? "한국어" : "English");
+        button.addEventListener("click", () => select(lang));
+        choices.push(button);
+        if (lang === "en") group.append(" / ");
+        group.append(button);
+      }
+      parent.append(group);
+    }
+    paint();
+    window.addEventListener("pageshow", event => { if (event.persisted) select(savedLanguage()); });
+    return () => select(current === "ko" ? "en" : "ko");
+  };
+
   // ---------- OFFICE ----------
   const spacedName = (name) => [...(name || "").replace(/\s+/g, "")].join(" ");
 
@@ -638,12 +695,12 @@
 
     // PC
     const copy = { ko: data.introduction || "", en: data.introductionEn || "" };
-    let language = copy.ko.trim() ? "ko" : "en";
+    let language = savedLanguage();
     const bilingual = Boolean(copy.ko.trim() && copy.en.trim());
     const intros = [];
     const paintIntro = (node) => {
-      node.lang = language;
-      node.textContent = copy[language];
+      node.lang = copy[language].trim() ? language : (language === "ko" ? "en" : "ko");
+      node.textContent = copy[node.lang];
       if (bilingual) {
         node.title = language === "ko" ? "Switch to English" : "한국어로 보기";
         node.setAttribute("aria-description", node.title);
@@ -658,8 +715,7 @@
       node.setAttribute("role", "button");
       node.style.cursor = "pointer";
       const toggle = () => {
-        language = language === "ko" ? "en" : "ko";
-        intros.forEach(paintIntro);
+        switchLanguage();
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           node.animate?.([{ opacity: 0.65 }, { opacity: 1 }], { duration: 180 });
         }
@@ -680,18 +736,28 @@
     office.inner.append(introduction());
     const contactSec = section("CONTACT");
     contactSec.sec.classList.add("contact");
-    contact.forEach((entry) => {
-      const item = el("div", "item");
-      if (entry.link && entry.link.startsWith("mailto:")) {
-        const anchor = el("a", "", entry.text);
-        anchor.href = entry.link;
-        item.append(anchor);
-      } else {
-        item.append(el("p", "", entry.text));
-        if (entry.link) item.addEventListener("click", () => go(entry.link));
+    const inquiries = [];
+    const contactLines = (parent, mobile) => {
+      if (data.inquiry || data.inquiryEn) {
+        const note = el("div", "inquiry-note");
+        const message = el("p");
+        note.append(el("strong", "", "Project Inquiries"), message);
+        inquiries.push(message);
+        parent.append(note);
       }
-      contactSec.inner.append(item);
-    });
+      contact.forEach(entry => {
+        const line = el(mobile ? "p" : "div", mobile ? "" : "item");
+        const value = (mobile && entry.mobileText) || entry.text;
+        if (entry.link && /^(https?:|mailto:|tel:|\/)/i.test(entry.link)) {
+          const link = el("a", "", value);
+          link.href = entry.link;
+          line.append(link);
+        } else line.textContent = value;
+        parent.append(line);
+      });
+    };
+    contactLines(contactSec.inner, false);
+
 
     const personItem = (person) => {
       const item = el("div", `item person${person.principal ? " principal" : ""}`);
@@ -756,11 +822,7 @@
     const contactContent = el("div", "office-content contact-content");
     contactContent.hidden = true;
     const contactSection = el("div", "office-section");
-    contact.forEach((entry) => {
-      const line = el("p", "", entry.mobileText || entry.text);
-      if (entry.link) line.addEventListener("click", () => go(entry.link));
-      contactSection.append(line);
-    });
+    contactLines(contactSection, true);
     contactContent.append(contactSection);
 
     const peopleContent = el("div", "people-content");
@@ -807,6 +869,15 @@
       [officeContent, peopleContent, contactContent],
     );
     mobile.dataset.page = "office";
+    const updateLanguage = lang => {
+      language = lang;
+      intros.forEach(paintIntro);
+      inquiries.forEach(message => {
+        message.textContent = (lang === "en" && data.inquiryEn) || data.inquiry || data.inquiryEn;
+      });
+    };
+    const switchLanguage = languageControls(desktop, mobile, language, updateLanguage);
+    updateLanguage(language);
 
     mount.replaceChildren(desktop, mobile);
     syncCommonMenuState();
@@ -817,7 +888,7 @@
   const renderNews = (data) => {
     const news = data.news || [];
     const recruit = data.recruit || [];
-    let english = false;
+    let english = savedLanguage() === "en";
     const updates = [];
     const localized = (entry, key) => {
       const original = entry[key] ?? "";
@@ -946,18 +1017,19 @@
     mobile.dataset.page = "news";
 
     // Keep the accordion, filter and preview in place while changing only text.
-    mount.lang = "ko";
-    mount.addEventListener("click", (event) => {
-      if (event.defaultPrevented || window.getSelection()?.isCollapsed === false) return;
-      if (event.target.closest("a, button, input, textarea, select, nav, img, .item, .news-row, .news-body span, .sec__title")) return;
-      english = !english;
-      mount.lang = english ? "en" : "ko";
+    const switchLanguage = languageControls(desktop, mobile, english ? "en" : "ko", lang => {
+      english = lang === "en";
       updates.forEach((update) => update());
       for (const { row, timeline } of pairs) {
         if (row.classList.contains("open")) timeline.style.maxHeight = timeline.scrollHeight + "px";
       }
     });
 
+    mount.addEventListener("click", (event) => {
+      if (event.defaultPrevented || window.getSelection()?.isCollapsed === false) return;
+      if (event.target.closest("a, button, .filt-lang, input, textarea, select, nav, img, .item, .news-row, .news-body span, .sec__title")) return;
+      switchLanguage();
+    });
     mount.replaceChildren(desktop, mobile);
     syncCommonMenuState();
     loadMenu();

@@ -68,13 +68,16 @@
           introField("introductionEn", "English", "en"));
         const contact = ctx.section("CONTACT · 연락처",
           null,
+          ...[["inquiry", "한국어"], ["inquiryEn", "English"]].map(([key, label]) =>
+            h("label", { class: "pe-field" }, "Project Inquiries · " + label,
+              ctx.input(data, key, { placeholder: "프로젝트 문의 안내" }))),
           ctx.sheet(["#", "표시 문구", "모바일 문구 (다를 때만)", "링크"], data.contact.map((entry, index) => {
             const num = h("td", { class: "num" }, String(index + 1));
             const tr = h("tr", {},
               num,
               cell(entry, "text", "wide", { keepEmpty: true }),
               cell(entry, "mobileText", "wide"),
-              cell(entry, "link", "mid", { placeholder: "https:// · mailto:" }));
+              cell(entry, "link", "mid", { placeholder: "https:// · mailto: · tel:" }));
             ctx.menu(tr, data.contact, index, entry.text ? `"${entry.text}"` : "이 행");
             return ctx.draggable(tr, { list: data.contact, index, handle: num });
           })),

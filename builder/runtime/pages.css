@@ -50,6 +50,9 @@
 }
 
 .filt-page #filt-pc-home-v2 .side-panel {
+  --menu-ink: #000;
+  color: var(--menu-ink);
+  transition: color .3s ease, border-color .3s ease;
   position: fixed;
   top: 0;
   left: 0;
@@ -59,7 +62,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  border-right: 1px solid #000;
+  border-right: 1px solid currentColor;
   background: transparent;
 }
 .filt-page #filt-pc-home-v2 .side-panel,
@@ -73,7 +76,7 @@
   left: 230px;
   width: 10px;
   height: 410px;
-  background: #000;
+  background: currentColor;
 }
 .filt-page #filt-pc-home-v2 .divider-top {
   position: absolute;
@@ -81,7 +84,7 @@
   left: 0;
   width: 240px;
   height: 0.5px;
-  background: #000;
+  background: currentColor;
 }
 .filt-page #filt-pc-home-v2 .logo-btn {
   position: absolute;
@@ -90,13 +93,14 @@
   z-index: 11;
   width: 240px;
   height: 410px;
+  color: inherit;
   cursor: pointer;
 }
 .filt-page #filt-pc-home-v2 .logo-btn svg {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: var(--filt-logo-color, #000);
+  stroke: currentColor;
   stroke-width: var(--filt-logo-stroke, 5);
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
@@ -106,7 +110,7 @@
   top: 330px;
   left: 20px;
   width: 180px;
-  color: #000;
+  color: inherit;
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
@@ -122,7 +126,7 @@
 .filt-page #filt-pc-home-v2 .panel-menu ul { display:flex; flex-direction:column; gap:6px; margin: 0; padding: 0; list-style: none; }
 .filt-page #filt-pc-home-v2 .panel-menu a {
   display: block;
-  color: #000;
+  color: inherit;
   font-size: calc(var(--filt-size-menu, 12px) * 1.25);
   font-weight: var(--filt-weight-menu, 400);
   line-height: var(--filt-line-menu, 1.6);
@@ -146,7 +150,7 @@
   height: var(--footer-height);
   padding: 0;
   box-sizing: border-box;
-  border-top: 1px solid #000;
+  border-top: 1px solid currentColor;
   background: transparent;
 }
 .filt-page #filt-pc-home-v2 .panel-footer svg { display: block; }
@@ -672,4 +676,40 @@ body.menu-open .filt-page .info-desktop .left {
     padding-inline: 8px !important;
   }
   .filt-page .office-section { margin-left: 0; }
+}
+
+.filt-page #filt-pc-home-v2 .side-panel[data-ink="white"] { --menu-ink: #fff; }
+.filt-page #filt-pc-home-v2 .side-panel :is(.panel-footer, .panel-footer svg, .office-name p, .panel-menu, .panel-menu li, .panel-menu ul) { color: inherit; }
+.filt-page #filt-pc-home-v2 .panel-footer .filt-menu-contact a:is(:hover,:focus-visible) { box-shadow: inset 0 -1px var(--menu-ink); }
+.filt-page #filt-pc-home-v2 a.project-caption-title[aria-hidden="false"] {
+  pointer-events: auto;
+  width: max-content;
+  max-width: 100%;
+  left: auto;
+  text-decoration: none;
+  cursor: pointer;
+  text-shadow: 0 1px 4px #0008;
+}
+.filt-page #filt-pc-home-v2 a.project-caption-title:is(:hover,:focus-visible) {
+  color: var(--filt-key, #BD005E);
+  outline-offset: -3px;
+}
+.filt-page .sec__header .filt-lang { position:absolute; top:0; right:16px; }
+.filt-page .filt-lang { display:flex; align-items:center; color:#888; font-size:12px; line-height:1.4; gap:2px; white-space:nowrap; }
+.filt-page .filt-lang button {
+  font-family:inherit; font-size:12px; line-height:19px; font-weight:400;
+  color:#777; cursor:pointer; margin:0; padding:0 3px; background:none; border:none;
+}
+.filt-page .filt-lang button[aria-pressed="true"] { color:#000; font-weight:600; }
+.filt-page .filt-lang button:is(:hover,:focus-visible),
+.filt-page .contact-content a:is(:hover,:focus-visible) { color:var(--filt-key,#BD005E); }
+.filt-page .inquiry-note { margin:10px 20px 14px; font-size:var(--filt-size-list,12px); line-height:1.65; }
+.filt-page .inquiry-note strong { font-weight:500; }
+.filt-page .inquiry-note p { margin:3px 0 0; }
+.filt-page .sec.contact .item, .filt-page .sec.contact .item a,
+.filt-page .contact-content a { white-space:pre-line; }
+.filt-page .contact-content a { color:inherit; text-decoration:none; }
+.filt-page .contact-content .inquiry-note { margin:0 0 16px; font-size:inherit; }
+@media (prefers-reduced-motion: reduce) {
+  .filt-page #filt-pc-home-v2 .side-panel { transition:none; }
 }
