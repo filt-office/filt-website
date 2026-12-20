@@ -1,0 +1,538 @@
+{
+  "id": "ichon-dongbu-centreville",
+  "title": "ICHON DONGBU CENTREVILLE | 이촌동부 센트레빌",
+  "overview": {
+    "titleEn": "ICHON DONGBU CENTREVILLE",
+    "subtitle": "이촌동부 센트레빌",
+    "fields": [
+      {
+        "label": "STATUS",
+        "value": "Built",
+        "labelKo": "상태",
+        "valueKo": "준공"
+      },
+      {
+        "label": "YEAR",
+        "value": "2024",
+        "labelKo": "연도",
+        "valueKo": "2024"
+      },
+      {
+        "label": "LOCATION",
+        "value": "Seoul, Korea",
+        "labelKo": "위치",
+        "valueKo": "서울시, 용산구"
+      },
+      {
+        "label": "PROGRAM",
+        "value": "Residential",
+        "labelKo": "용도",
+        "valueKo": "공동주택"
+      },
+      {
+        "label": "PROJECT TYPE",
+        "value": "Interior",
+        "labelKo": "프로젝트 유형",
+        "valueKo": "인테리어"
+      },
+      {
+        "label": "TOTAL FLOOR AREA",
+        "value": "130.52㎡",
+        "areaM2": 130.52,
+        "labelKo": "연면적"
+      },
+      {
+        "label": "CLIENT",
+        "value": "Private",
+        "labelKo": "클라이언트",
+        "valueKo": "개인"
+      },
+      {
+        "label": "PHOTOGRAPHER",
+        "value": "Yong Joon Choi",
+        "labelKo": "사진",
+        "valueKo": "최용준"
+      }
+    ]
+  },
+  "descriptionHtml": "",
+  "gallery": [
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "06 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/2a8c3bea-3dc8-417f-8995-6b4af067e230.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8281.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "11 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/cca50d18-f116-473c-b0b5-6d2e3b693975.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8355.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "01 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8209.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8209.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "02 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8219.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8219.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "03 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8217.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8217.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "04 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8213.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8213.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "05 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8275.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8275.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "07 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8313.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8313.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "08 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8345.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8345.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "13 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/2131c5b9-72c1-4e07-ae27-65c1a5a8ef1c.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8325.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "10 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/3073e55d-66e3-41bf-84e1-d84c95d2377d.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8333.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "14 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/3073e55d-66e3-41bf-84e1-d84c95d2377d.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8205.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "09 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8353.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8353.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "12 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8363.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8363.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "15 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/ichon-dongbu-centreville/PC/0q8a8367.jpg",
+      "mob": "assets/ichon-dongbu-centreville/MOB/0q8a8367.jpg",
+      "hidePc": false,
+      "hideMob": false
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/2a8c3bea-3dc8-417f-8995-6b4af067e230.jpg",
+      "class": "landscape",
+      "alt": "06 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/cca50d18-f116-473c-b0b5-6d2e3b693975.jpg",
+      "class": "landscape",
+      "alt": "11 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8209.jpg",
+      "class": "landscape",
+      "alt": "01 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8219.jpg",
+      "class": "portrait",
+      "alt": "02 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8217.jpg",
+      "class": "portrait",
+      "alt": "03 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8213.jpg",
+      "class": "portrait",
+      "alt": "04 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8275.jpg",
+      "class": "landscape",
+      "alt": "05 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8313.jpg",
+      "class": "landscape",
+      "alt": "07 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8345.jpg",
+      "class": "portrait",
+      "alt": "08 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/2131c5b9-72c1-4e07-ae27-65c1a5a8ef1c.jpg",
+      "class": "landscape",
+      "alt": "13 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/3073e55d-66e3-41bf-84e1-d84c95d2377d.jpg",
+      "class": "landscape",
+      "alt": "10 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/3073e55d-66e3-41bf-84e1-d84c95d2377d.jpg",
+      "class": "landscape",
+      "alt": "14 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8353.jpg",
+      "class": "landscape",
+      "alt": "09 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8363.jpg",
+      "class": "landscape",
+      "alt": "12 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/ichon-dongbu-centreville/PC/0q8a8367.jpg",
+      "class": "landscape",
+      "alt": "15 ICHON DONGBU CENTREVILLE",
+      "fit": "auto",
+      "rotation": 0
+    }
+  ],
+  "mobile": {
+    "images": [
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8281.jpg",
+        "class": "landscape",
+        "alt": "06 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8355.jpg",
+        "class": "landscape",
+        "alt": "11 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8209.jpg",
+        "class": "landscape",
+        "alt": "01 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8219.jpg",
+        "class": "portrait",
+        "alt": "02 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8217.jpg",
+        "class": "portrait",
+        "alt": "03 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8213.jpg",
+        "class": "portrait",
+        "alt": "04 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8275.jpg",
+        "class": "landscape",
+        "alt": "05 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8313.jpg",
+        "class": "landscape",
+        "alt": "07 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8345.jpg",
+        "class": "portrait",
+        "alt": "08 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8325.jpg",
+        "class": "landscape",
+        "alt": "13 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8333.jpg",
+        "class": "landscape",
+        "alt": "10 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8205.jpg",
+        "class": "landscape",
+        "alt": "14 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8353.jpg",
+        "class": "landscape",
+        "alt": "09 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8363.jpg",
+        "class": "landscape",
+        "alt": "12 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/ichon-dongbu-centreville/MOB/0q8a8367.jpg",
+        "class": "landscape",
+        "alt": "15 ICHON DONGBU CENTREVILLE",
+        "fit": "auto",
+        "rotation": 0
+      }
+    ],
+    "drawings": {
+      "coordinateSrc": "",
+      "scaleSrc": "",
+      "images": []
+    }
+  },
+  "description": []
+}

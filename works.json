@@ -263,7 +263,8 @@
         "gallery": true,
         "mobile": false
       },
-      "galleryOrder": 12
+      "galleryOrder": 12,
+      "projectId": "ichon-dongbu-centreville"
     },
     {
       "id": "hajung-dong-office",
