@@ -1,0 +1,271 @@
+{
+  "id": "botanic-vet-clinic",
+  "title": "BOTANIC VET CLINIC | 보타닉 동물병원",
+  "overview": {
+    "titleEn": "BOTANIC VET CLINIC",
+    "subtitle": "보타닉 동물병원",
+    "fields": [
+      {
+        "label": "STATUS",
+        "value": "BUILT",
+        "valueKo": "준공",
+        "labelKo": "상태"
+      },
+      {
+        "label": "YEAR",
+        "value": "2023",
+        "labelKo": "연도",
+        "valueKo": "2023"
+      },
+      {
+        "label": "LOCATION",
+        "value": "SEOUL, KOREA",
+        "labelKo": "위치",
+        "valueKo": "서울시, 강서구"
+      },
+      {
+        "label": "PROGRAM",
+        "value": "CLINIC",
+        "labelKo": "용도",
+        "valueKo": "제2종근린생활시설 / 동물병원"
+      },
+      {
+        "label": "PROJECT TYPE",
+        "value": "INTERIOR",
+        "labelKo": "프로젝트 유형",
+        "valueKo": "인테리어"
+      },
+      {
+        "label": "TOTAL FLOOR AREA",
+        "value": "86.08㎡",
+        "areaM2": 86.08,
+        "labelKo": "연면적"
+      },
+      {
+        "label": "CLIENT",
+        "value": "BOTANIC ANIMAL HOSPITAL",
+        "valueKo": "보타닉동물병원",
+        "labelKo": "클라이언트"
+      },
+      {
+        "label": "CONSTRUCTION",
+        "value": "DIRECT CONSTRUCTION",
+        "labelKo": "시공",
+        "valueKo": "직영 공사"
+      },
+      {
+        "label": "PHOTOGRAPHER",
+        "value": "SANG SUK KO",
+        "labelKo": "사진",
+        "valueKo": "고상석"
+      },
+      {
+        "label": "COWORK",
+        "value": "YEO CHUN YOON",
+        "labelKo": "협업",
+        "valueKo": "윤여춘"
+      }
+    ]
+  },
+  "descriptionHtml": "",
+  "gallery": [
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "01 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/botanic-vet-clinic/PC/20230719_5.jpg",
+      "mob": "assets/botanic-vet-clinic/MOB/20230719_5.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "02 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/botanic-vet-clinic/PC/20230719_11.jpg",
+      "mob": "assets/botanic-vet-clinic/MOB/20230719_11.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "03 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/botanic-vet-clinic/PC/20230719_34.jpg",
+      "mob": "assets/botanic-vet-clinic/MOB/20230719_34.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "04 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/botanic-vet-clinic/PC/20230719_35.jpg",
+      "mob": "assets/botanic-vet-clinic/MOB/20230719_35.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "05 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/botanic-vet-clinic/PC/20230719_95.jpg",
+      "mob": "assets/botanic-vet-clinic/MOB/20230719_86.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "06 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/botanic-vet-clinic/PC/20230719_24.jpg",
+      "mob": "assets/botanic-vet-clinic/MOB/20230719_24.jpg",
+      "hidePc": false,
+      "hideMob": false
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/botanic-vet-clinic/PC/20230719_5.jpg",
+      "class": "landscape",
+      "alt": "01 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/botanic-vet-clinic/PC/20230719_11.jpg",
+      "class": "portrait",
+      "alt": "02 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/botanic-vet-clinic/PC/20230719_34.jpg",
+      "class": "portrait",
+      "alt": "03 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/botanic-vet-clinic/PC/20230719_35.jpg",
+      "class": "landscape",
+      "alt": "04 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/botanic-vet-clinic/PC/20230719_95.jpg",
+      "class": "landscape",
+      "alt": "05 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/botanic-vet-clinic/PC/20230719_24.jpg",
+      "class": "landscape",
+      "alt": "06 BOTANIC VET CLINIC",
+      "fit": "auto",
+      "rotation": 0
+    }
+  ],
+  "mobile": {
+    "images": [
+      {
+        "src": "assets/botanic-vet-clinic/MOB/20230719_5.jpg",
+        "class": "landscape",
+        "alt": "01 BOTANIC VET CLINIC",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/botanic-vet-clinic/MOB/20230719_11.jpg",
+        "class": "portrait",
+        "alt": "02 BOTANIC VET CLINIC",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/botanic-vet-clinic/MOB/20230719_34.jpg",
+        "class": "portrait",
+        "alt": "03 BOTANIC VET CLINIC",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/botanic-vet-clinic/MOB/20230719_35.jpg",
+        "class": "landscape",
+        "alt": "04 BOTANIC VET CLINIC",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/botanic-vet-clinic/MOB/20230719_86.jpg",
+        "class": "landscape",
+        "alt": "05 BOTANIC VET CLINIC",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/botanic-vet-clinic/MOB/20230719_24.jpg",
+        "class": "landscape",
+        "alt": "06 BOTANIC VET CLINIC",
+        "fit": "auto",
+        "rotation": 0
+      }
+    ],
+    "drawings": {
+      "coordinateSrc": "",
+      "scaleSrc": "",
+      "images": []
+    }
+  },
+  "description": []
+}

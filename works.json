@@ -325,7 +325,8 @@
         "gallery": true,
         "mobile": true
       },
-      "galleryOrder": 15
+      "galleryOrder": 15,
+      "projectId": "botanic-vet-clinic"
     },
     {
       "id": "desk-module-a",
