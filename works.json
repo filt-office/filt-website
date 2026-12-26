@@ -406,7 +406,8 @@
         "gallery": true,
         "mobile": true
       },
-      "galleryOrder": 19
+      "galleryOrder": 19,
+      "projectId": "window-detail-nonhyun"
     }
   ]
 }

@@ -1,0 +1,377 @@
+{
+  "id": "window-detail-nonhyun",
+  "title": "WINDOW DETAIL | 윈도우 디테일",
+  "overview": {
+    "titleEn": "WINDOW DETAIL",
+    "subtitle": "윈도우 디테일",
+    "fields": [
+      {
+        "label": "STATUS",
+        "value": "BUILT",
+        "labelKo": "상태",
+        "valueKo": "준공"
+      },
+      {
+        "label": "YEAR",
+        "value": "2024-2025",
+        "labelKo": "연도",
+        "valueKo": "2024-2025"
+      },
+      {
+        "label": "LOCATION",
+        "value": "SEOUL, KOREA",
+        "labelKo": "위치",
+        "valueKo": "서울시, 강남구"
+      },
+      {
+        "label": "SCOPE OF WORK",
+        "value": "WINDOW DETAIL, INTERIOR",
+        "labelKo": "업무 범위",
+        "valueKo": "창호디테일, 인테리어"
+      },
+      {
+        "label": "NUMBER OF FLOORS",
+        "value": "B1F / 4F",
+        "labelKo": "규모",
+        "valueKo": "지하1층 / 지상4층"
+      },
+      {
+        "label": "PROJECT TYPE",
+        "value": "BUILDING SYSTEMS IMPROVEMENT",
+        "labelKo": "프로젝트 유형",
+        "valueKo": "건축 시스템 개선"
+      },
+      {
+        "label": "BUILDING AREA",
+        "value": "150.73㎡",
+        "areaM2": 150.73,
+        "labelKo": "건축면적"
+      },
+      {
+        "label": "TOTAL FLOOR AREA",
+        "value": "547.32㎡",
+        "areaM2": 547.32,
+        "labelKo": "연면적"
+      },
+      {
+        "label": "CLIENT",
+        "value": "PRIVATE",
+        "labelKo": "클라이언트",
+        "valueKo": "개인"
+      },
+      {
+        "label": "PHOTOGRAPHER",
+        "value": "DONG KYU YOON",
+        "labelKo": "사진",
+        "valueKo": "윤동규"
+      },
+      {
+        "label": "COWORK",
+        "value": "YEO CHUN YOON",
+        "labelKo": "협업",
+        "valueKo": "윤여춘"
+      }
+    ]
+  },
+  "descriptionHtml": "<br><br>\n완공된 건물의 파사드 시스템을 개선하고 내부 평면을 재구성하여 사용성을 높였습니다.\n<br><br>\n[프로젝트 기록 추가 예정.]\n<br><br>\n",
+  "gallery": [
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "01 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_e3a6129.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_e3a6129.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "02 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_e3a5943.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_e3a5943.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "03 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_e3a5931.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_e3a5931.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "04 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_e3a6102.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_e3a6102.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "portrait",
+      "alt": "05 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_e3a5982.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_e3a5982.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "06 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_e3a5994.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_e3a5994.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "07 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_k5a9755.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_k5a0086.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "08 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_k5a9806.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_k5a9806.jpg",
+      "hidePc": false,
+      "hideMob": false
+    },
+    {
+      "type": "photo",
+      "orientation": "landscape",
+      "alt": "09 WINDOW DETAIL",
+      "fit": "auto",
+      "fitMob": "auto",
+      "rotation": 0,
+      "title": "",
+      "coordinate": true,
+      "north": null,
+      "hideScale": false,
+      "scale": null,
+      "pc": "assets/window-detail-nonhyun/PC/_k5a9809.jpg",
+      "mob": "assets/window-detail-nonhyun/MOB/_k5a9809.jpg",
+      "hidePc": false,
+      "hideMob": false
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/window-detail-nonhyun/PC/_e3a6129.jpg",
+      "class": "portrait",
+      "alt": "01 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/window-detail-nonhyun/PC/_e3a5943.jpg",
+      "class": "portrait",
+      "alt": "02 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/window-detail-nonhyun/PC/_e3a5931.jpg",
+      "class": "portrait",
+      "alt": "03 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/window-detail-nonhyun/PC/_e3a6102.jpg",
+      "class": "portrait",
+      "alt": "04 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/window-detail-nonhyun/PC/_e3a5982.jpg",
+      "class": "portrait",
+      "alt": "05 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/window-detail-nonhyun/PC/_e3a5994.jpg",
+      "class": "landscape",
+      "alt": "06 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/window-detail-nonhyun/PC/_k5a9755.jpg",
+      "class": "landscape",
+      "alt": "07 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/window-detail-nonhyun/PC/_k5a9806.jpg",
+      "class": "landscape",
+      "alt": "08 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    },
+    {
+      "src": "assets/window-detail-nonhyun/PC/_k5a9809.jpg",
+      "class": "landscape",
+      "alt": "09 WINDOW DETAIL",
+      "fit": "auto",
+      "rotation": 0
+    }
+  ],
+  "mobile": {
+    "images": [
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_e3a6129.jpg",
+        "class": "portrait",
+        "alt": "01 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_e3a5943.jpg",
+        "class": "portrait",
+        "alt": "02 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_e3a5931.jpg",
+        "class": "portrait",
+        "alt": "03 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_e3a6102.jpg",
+        "class": "portrait",
+        "alt": "04 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_e3a5982.jpg",
+        "class": "portrait",
+        "alt": "05 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_e3a5994.jpg",
+        "class": "landscape",
+        "alt": "06 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_k5a0086.jpg",
+        "class": "landscape",
+        "alt": "07 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_k5a9806.jpg",
+        "class": "landscape",
+        "alt": "08 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      },
+      {
+        "src": "assets/window-detail-nonhyun/MOB/_k5a9809.jpg",
+        "class": "landscape",
+        "alt": "09 WINDOW DETAIL",
+        "fit": "auto",
+        "rotation": 0
+      }
+    ],
+    "drawings": {
+      "coordinateSrc": "",
+      "scaleSrc": "",
+      "images": []
+    }
+  },
+  "description": [
+    {
+      "type": "text",
+      "html": "완공된 건물의 파사드 시스템을 개선하고 내부 평면을 재구성하여 사용성을 높였습니다.<br><br><br><br>[프로젝트 기록 추가 예정.]",
+      "htmlEn": "We improved the façade system and reconfigured the interior layout of the completed building to enhance its usability.<br><br><br><br>[More to come.]"
+    }
+  ],
+  "descriptionHtmlEn": "<br><br>\nWe improved the façade system and reconfigured the interior layout of the completed building to enhance its usability.\n<br><br>\n[More to come.]\n<br><br>\n"
+}
